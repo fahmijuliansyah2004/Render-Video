@@ -22,12 +22,12 @@
 #playheadLabel{font-size:13px}#playhead{width:100%;max-width:520px}
 :root[data-theme="dark"] #renderProgress{border-color:var(--line);background:var(--panel)}
 #themeToggle{float:right;margin:4px 0 8px 12px}body.capture #themeToggle{display:none}
-</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('videoStudioTheme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script><main><button id="themeToggle" type="button" aria-pressed="true">☀ Mode terang</button><h1>HTML to MP4 Studio</h1><p data-t="intro"></p><p> Edisi satu file: gunakan Chrome desktop, izinkan berbagi tab. Mode A saja; MP4 jika codec tersedia, jika tidak WebM. Rekaman real-time dapat mengalami frame drop atau distorsi rasio jika tab capture tidak sesuai. </p><section><div class="grid"><label>HTML <input id="html" type="file" accept=".html,.htm"></label><label>URL same-origin <input id="url" placeholder="URL (jika di-host)"></label><label>Audio <input id="audio" type="file" accept="audio/*,.m4a"></label></div><button id="load">Muat animasi</button> <button id="example">Contoh 10 detik</button><p id="mode"></p><div class="grid"><label>Resolusi <select id="resolution"><option>1920x1080</option><option>1280x720</option><option>1080x1920</option><option>1080x1080</option><option value="custom">Kustom</option></select></label><label>Lebar <input id="width" type="number" value="1920" min="2" max="7680"></label><label>Tinggi <input id="height" type="number" value="1080" min="2" max="7680"></label><label>FPS <select id="fps"><option>24</option><option selected>30</option><option>60</option></select></label><label>Durasi (detik) <input id="duration" type="number" value="10" min="0.1" step="0.1"></label><label>Bitrate (Mbps) <input id="bitrate" type="number" value="8" min="0.1" step="0.1"></label><label>Nama keluaran <input id="filename" value="animation"></label></div></section><section id="editorbar"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><select id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>monospace</option></select><input id="size" type="number" value="48" title="Ukuran font"><input id="color" type="color" value="#ffffff"><button id="bold">Tebal</button><select id="align"><option>left</option><option>center</option><option>right</option></select><input id="opacity" type="number" min="0" max="1" step=".1" value="1" title="Opacity"><button id="front">Ke depan</button><button id="duplicate">Duplikat</button><button id="delete">Hapus</button><select id="effect"><option value="">Tanpa animasi</option><option>fade</option><option>slide</option><option>pop</option></select><select id="exit"><option value="">Tanpa keluar</option><option>fade</option><option>slide</option><option>pop</option></select><input id="appear" type="number" min="0" value="0" title="Waktu muncul"><button id="exportProject">Ekspor proyek</button><button id="importProject">Impor proyek</button></section><div id="workspace"><section id="tools"><button id="addText">+ Teks</button><button id="addImage">+ Gambar</button><button id="addShape">+ Bentuk</button><button id="addIcon">+ Ikon</button><button id="addAudio">+ Audio</button><small>Klik elemen asli untuk memilih. Geser untuk pindah; Alt+geser untuk ukuran; Shift+geser untuk putar. Klik ganda untuk teks.</small></section><section id="screen"><div id="preview"><iframe id="frame" sandbox="allow-scripts allow-same-origin"></iframe></div><div id="controls"><button id="play">Putar</button> <button id="pause">Jeda</button> <label id="speedLabel" for="speed">Kecepatan video &amp; audio <select id="speed" aria-label="Kecepatan video dan audio"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label> <small id="speedInfo" aria-live="polite"></small></div></section></div><section id="timelinePanel"><b>Timeline adegan</b><div id="scenes"></div><input id="sceneDuration" type="number" min="0.1" step="0.1" value="10"><button id="split">Potong di playhead</button><button id="sceneCopy">Duplikat</button><button id="sceneLeft">← Pindah</button><button id="sceneDelete">Hapus</button><label for="playhead" id="playheadLabel">Posisi pemutaran (di luar kanvas)</label><input id="playhead" type="range" min="0" max="10" step="0.033" value="0"><p id="audioLane">Audio: belum dipilih</p></section><section><button id="a">Unduh MP4 (rekam langsung)</button><p data-t="a"></p><small>Jika audio ditambahkan, durasinya disesuaikan dengan video dan keduanya direkam sebagai satu MP4. Setelah selesai, unduhan dimulai otomatis.</small><button id="b">B — Frame demi frame</button><p data-t="b"></p><p id="support"></p></section><section id="renderProgress" aria-labelledby="renderProgressTitle"><div id="renderProgressHead"><h3 id="renderProgressTitle">Progres ekspor video</h3><output id="renderPercent" for="progress">0%</output></div><progress id="progress" aria-label="Progres ekspor video" max="100" value="0"></progress><p id="status" role="status">Siap untuk ekspor.</p><small>Panel ini hanya untuk memantau ekspor; tidak masuk ke kanvas atau hasil MP4.</small><div class="renderActions"><button id="cancel" disabled>Batal</button> <a id="download" hidden>Unduh video</a></div></section><section><h2>Kontrak animasi</h2><pre>window.seek(t) // detik; sync atau Promise
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('videoStudioTheme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script><main><button id="themeToggle" type="button" aria-pressed="true">☀ Mode terang</button><h1>HTML to MP4 Studio</h1><p data-t="intro"></p><p> Edisi satu file: gunakan Chrome desktop terbaru. Ekspor MP4 langsung tersedia untuk HTML deterministik yang kompatibel. Untuk HTML kompleks, gunakan rekam tab jika diperlukan. Jangan sembunyikan tab ketika rendering. </p><section><div class="grid"><label>HTML <input id="html" type="file" accept=".html,.htm"></label><label>URL same-origin <input id="url" placeholder="URL (jika di-host)"></label><label>Audio <input id="audio" type="file" accept="audio/*,.m4a"></label></div><button id="load">Muat animasi</button> <button id="example">Contoh 10 detik</button><p id="mode"></p><div class="grid"><label>Resolusi <select id="resolution"><option>1920x1080</option><option>1280x720</option><option>1080x1920</option><option>1080x1080</option><option value="custom">Kustom</option></select></label><label>Lebar <input id="width" type="number" value="1920" min="2" max="7680"></label><label>Tinggi <input id="height" type="number" value="1080" min="2" max="7680"></label><label>FPS <select id="fps"><option>24</option><option selected>30</option><option>60</option></select></label><label>Durasi (detik) <input id="duration" type="number" value="10" min="0.1" step="0.1"></label><label>Bitrate (Mbps) <input id="bitrate" type="number" value="8" min="0.1" step="0.1"></label><label>Nama keluaran <input id="filename" value="animation"></label></div></section><section id="editorbar"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><select id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>monospace</option></select><input id="size" type="number" value="48" title="Ukuran font"><input id="color" type="color" value="#ffffff"><button id="bold">Tebal</button><select id="align"><option>left</option><option>center</option><option>right</option></select><input id="opacity" type="number" min="0" max="1" step=".1" value="1" title="Opacity"><button id="front">Ke depan</button><button id="duplicate">Duplikat</button><button id="delete">Hapus</button><select id="effect"><option value="">Tanpa animasi</option><option>fade</option><option>slide</option><option>pop</option></select><select id="exit"><option value="">Tanpa keluar</option><option>fade</option><option>slide</option><option>pop</option></select><input id="appear" type="number" min="0" value="0" title="Waktu muncul"><button id="exportProject">Ekspor proyek</button><button id="importProject">Impor proyek</button></section><div id="workspace"><section id="tools"><button id="addText">+ Teks</button><button id="addImage">+ Gambar</button><button id="addShape">+ Bentuk</button><button id="addIcon">+ Ikon</button><button id="addAudio">+ Audio</button><small>Klik elemen asli untuk memilih. Geser untuk pindah; Alt+geser untuk ukuran; Shift+geser untuk putar. Klik ganda untuk teks.</small></section><section id="screen"><div id="preview"><iframe id="frame" sandbox="allow-scripts allow-same-origin"></iframe></div><div id="controls"><button id="play">Putar</button> <button id="pause">Jeda</button> <label id="speedLabel" for="speed">Kecepatan video &amp; audio <select id="speed" aria-label="Kecepatan video dan audio"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label> <small id="speedInfo" aria-live="polite"></small></div></section></div><section id="timelinePanel"><b>Timeline adegan</b><div id="scenes"></div><input id="sceneDuration" type="number" min="0.1" step="0.1" value="10"><button id="split">Potong di playhead</button><button id="sceneCopy">Duplikat</button><button id="sceneLeft">← Pindah</button><button id="sceneDelete">Hapus</button><label for="playhead" id="playheadLabel">Posisi pemutaran (di luar kanvas)</label><input id="playhead" type="range" min="0" max="10" step="0.033" value="0"><p id="audioLane">Audio: belum dipilih</p></section><section><button id="a">Unduh MP4 (rekam langsung)</button> <button id="captureFallback" hidden>Unduh MP4 via rekam tab</button><p data-t="a"></p><small id="directHint">Klik sekali untuk mulai ekspor dan mengunduh MP4 otomatis. HTML deterministik yang kompatibel dirender langsung tanpa berbagi layar; animasi lain dapat menggunakan rekam tab.</small><small>Jika audio ditambahkan, durasinya disesuaikan dengan video dan keduanya direkam sebagai satu MP4. Setelah selesai, unduhan dimulai otomatis.</small><button id="b">B — Frame demi frame</button><p data-t="b"></p><p id="support"></p></section><section id="renderProgress" aria-labelledby="renderProgressTitle"><div id="renderProgressHead"><h3 id="renderProgressTitle">Progres ekspor video</h3><output id="renderPercent" for="progress">0%</output></div><progress id="progress" aria-label="Progres ekspor video" max="100" value="0"></progress><p id="status" role="status">Siap untuk ekspor.</p><small>Panel ini hanya untuk memantau ekspor; tidak masuk ke kanvas atau hasil MP4.</small><div class="renderActions"><button id="cancel" disabled>Batal</button> <a id="download" hidden>Unduh video</a></div></section><section><h2>Kontrak animasi</h2><pre>window.seek(t) // detik; sync atau Promise
 window.DURATION = 10
 window.FPS = 30
 window.ready = Promise.resolve()
-?render=1</pre><p data-t="contract"></p><p><small>Kontrol progres bawaan yang dikenali akan disembunyikan dari kanvas dan ekspor. Untuk grafik progres yang memang bagian dari desain, beri atribut <code>data-video-content</code> pada elemen HTML aslinya. Kontrol khusus dapat ditandai <code>data-render-hide</code>.</small></p><p><details><summary>Snippet adaptor</summary><pre id="adapter"></pre></details></p></section></main><script>(()=>{const b=document.getElementById('themeToggle'),r=document.documentElement;function sync(){const d=r.dataset.theme==='dark';b.textContent=d?'☀ Mode terang':'☾ Mode gelap';b.setAttribute('aria-pressed',String(d))}b.addEventListener('click',()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('videoStudioTheme',r.dataset.theme)}catch{}sync()});sync()})();</script><script>const EXAMPLE="<!doctype html><html><meta charset=\"utf-8\"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10263b}#ball{position:absolute;width:12vmin;height:12vmin;border-radius:50%;background:#66e1ca;top:44%;left:0}h1{position:absolute;top:12%;width:100%;text-align:center;color:white;font: bold 6vmin system-ui}<\/style><h1>HTML Animation<\/h1><div id=\"ball\"><\/div><script>window.DURATION=10;window.FPS=30;window.ready=document.fonts.ready;window.seek=t=>{document.getElementById('ball').style.left=(44+38*Math.sin(t*Math.PI/5))+'%'};seek(0);<\/script><\/html>\n";document.getElementById("adapter").textContent="// Tempel setelah inisialisasi animasi CSS/WAAPI. Tidak mengendalikan timer JS.\nwindow.ready = document.fonts.ready;\nwindow.seek = async function(t) {\n  await window.ready;\n  document.getAnimations().forEach(a => { a.pause(); a.currentTime=t*1000; });\n};\n";
-const lang = {intro:'Konversi lokal. Gunakan hanya HTML tepercaya; skrip HTML dapat berjalan dengan akses origin situs.',a:'Real time: pilih tab khusus animasi saat diminta. Jangan sembunyikan tab. MP4 jika tersedia, jika tidak WebM.',b:'Eksperimental: membutuhkan seek(), WebCodecs H.264/AAC dan DOM yang dapat dirasterisasi. Checkpoint disimpan lokal.',contract:'Tanpa seek(), hanya mode real time tersedia. Adaptor CSS tidak otomatis mengendalikan simulasi JavaScript.'};
+?render=1</pre><p data-t="contract"></p><p><small>Progress bar bawaan yang dikenali tetap terlihat dan terkunci di pratinjau, tetapi tidak ikut dalam MP4. Untuk grafik progres yang memang bagian dari desain, beri atribut <code>data-video-content</code> pada elemen HTML aslinya. Kontrol khusus dapat ditandai <code>data-render-hide</code>.</small></p><p><details><summary>Snippet adaptor</summary><pre id="adapter"></pre></details></p></section></main><script>(()=>{const b=document.getElementById('themeToggle'),r=document.documentElement;function sync(){const d=r.dataset.theme==='dark';b.textContent=d?'☀ Mode terang':'☾ Mode gelap';b.setAttribute('aria-pressed',String(d))}b.addEventListener('click',()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('videoStudioTheme',r.dataset.theme)}catch{}sync()});sync()})();</script><script>const EXAMPLE="<!doctype html><html><meta charset=\"utf-8\"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10263b}#ball{position:absolute;width:12vmin;height:12vmin;border-radius:50%;background:#66e1ca;top:44%;left:0}h1{position:absolute;top:12%;width:100%;text-align:center;color:white;font: bold 6vmin system-ui}<\/style><h1>HTML Animation<\/h1><div id=\"ball\"><\/div><script>window.DURATION=10;window.FPS=30;window.ready=document.fonts.ready;window.seek=t=>{document.getElementById('ball').style.left=(44+38*Math.sin(t*Math.PI/5))+'%'};seek(0);<\/script><\/html>\n";document.getElementById("adapter").textContent="// Tempel setelah inisialisasi animasi CSS/WAAPI. Tidak mengendalikan timer JS.\nwindow.ready = document.fonts.ready;\nwindow.seek = async function(t) {\n  await window.ready;\n  document.getAnimations().forEach(a => { a.pause(); a.currentTime=t*1000; });\n};\n";
+const lang = {intro:'Konversi lokal. Gunakan hanya HTML tepercaya; skrip HTML dapat berjalan dengan akses origin situs.',a:'Ekspor langsung ke MP4 untuk HTML yang kompatibel. Jika diperlukan, gunakan rekam tab dan pilih Capture Animation saat diminta. Jangan sembunyikan tab selama render.',b:'Eksperimental: membutuhkan seek(), WebCodecs H.264/AAC dan DOM yang dapat dirasterisasi. Checkpoint disimpan lokal.',contract:'Tanpa seek(), hanya mode real time tersedia. Adaptor CSS tidak otomatis mengendalikan simulasi JavaScript.'};
 
 const $=id=>document.getElementById(id), ids=['resolution','width','height','fps','duration','bitrate','filename','speed'];
 for(const el of document.querySelectorAll('[data-t]'))el.textContent=lang[el.dataset.t];
@@ -73,7 +73,7 @@ const status=s=>$('status').textContent=s;
 function config(){const c={w:+$('width').value,h:+$('height').value,fps:+$('fps').value,d:+$('duration').value,rate:+$('bitrate').value*1e6,speed:chosenSpeed()};if(!Number.isInteger(c.w)||!Number.isInteger(c.h)||c.w%2||c.h%2||c.w<2||c.h<2||c.w>7680||c.h>7680||!Number.isFinite(c.d)||c.d<=0||!Number.isFinite(c.rate)||c.rate<=0)throw Error('Resolusi harus genap (2–7680), durasi dan bitrate positif.');return c;}
 function resize(){let c;try{c=config()}catch{return}const p=$('preview'),f=$('frame'),s=Math.min(1,($('screen').clientWidth-42)/c.w);p.style.width=c.w*s+'px';p.style.height=c.h*s+'px';f.style.width=c.w+'px';f.style.height=c.h+'px';f.style.transform=`scale(${s})`;}
 window.addEventListener('resize',resize);resize();
-async function load(example=false){pause();if(source?.blob)URL.revokeObjectURL(source.url);const file=!example&&$('html').files[0];if(example||file){source={html:example?EXAMPLE:await file.text(),file};}else{const u=new URL(example?'example.html':$('url').value,location.href);if(u.origin!==location.origin)throw Error('URL harus berasal dari origin yang sama.');u.searchParams.set('render','1');source={url:u.href};}const f=$('frame');await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Halaman gagal dimuat')),20000);f.onload=()=>{clearTimeout(timer);resolve()};if(source.html!==undefined){f.removeAttribute('src');f.srcdoc=source.html;}else{f.removeAttribute('srcdoc');f.src=source.url;}});const w=f.contentWindow;try{await Promise.race([Promise.all([w.ready,w.document.fonts.ready]),new Promise((_,r)=>setTimeout(()=>r(Error('Aset belum siap')),20000))]);det=typeof w.seek==='function';if(Number.isFinite(w.DURATION)&&w.DURATION>0)$('duration').value=w.DURATION;if([24,30,60].includes(w.FPS))$('fps').value=w.FPS;}catch(e){throw Error('Akses halaman gagal: '+e.message)}$('mode').textContent=det?'Mode deterministik tersedia':'Mode real time saja';save();resize();await support();}
+async function load(example=false){pause();if(source?.blob)URL.revokeObjectURL(source.url);const file=!example&&$('html').files[0];if(example||file){source={html:example?EXAMPLE:await file.text(),file};}else{const u=new URL(example?'example.html':$('url').value,location.href);if(u.origin!==location.origin)throw Error('URL harus berasal dari origin yang sama.');u.searchParams.delete('render');const captureUrl=new URL(u);captureUrl.searchParams.set('render','1');source={url:u.href,captureUrl:captureUrl.href};}const f=$('frame');await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Halaman gagal dimuat')),20000);f.onload=()=>{clearTimeout(timer);resolve()};if(source.html!==undefined){f.removeAttribute('src');f.srcdoc=source.html;}else{f.removeAttribute('srcdoc');f.src=source.url;}});const w=f.contentWindow;try{await Promise.race([Promise.all([w.ready,w.document.fonts.ready]),new Promise((_,r)=>setTimeout(()=>r(Error('Aset belum siap')),20000))]);det=typeof w.seek==='function';if(Number.isFinite(w.DURATION)&&w.DURATION>0)$('duration').value=w.DURATION;if([24,30,60].includes(w.FPS))$('fps').value=w.FPS;}catch(e){throw Error('Akses halaman gagal: '+e.message)}$('mode').textContent=det?'Mode deterministik tersedia':'Mode real time saja';save();resize();await support();}
 async function support(){$('b').disabled=true;$('support').textContent='Mode B tidak tersedia dalam edisi satu file. Gunakan proyek GitHub Pages untuk mode eksperimental.';$('speed').disabled=busy||!source||!det;if(source&&!det)$('speed').value='1';updateSpeedInfo();}
 function videoConfig(c){return {codec:'avc1.420033',width:c.w,height:c.h,bitrate:c.rate,framerate:c.fps,avc:{format:'avc'},latencyMode:'quality'};}
 function pause(){playing=false;playRevision++;cancelAnimationFrame(raf);stopPreviewAudio();try{$('frame').contentDocument.getAnimations().forEach(a=>a.pause())}catch{}}
@@ -129,20 +129,21 @@ async function result(blob){
   setRenderProgress(100);
   // Browser honors download attribute and uses its configured downloads location.
   // Keep a clickable fallback in case automatic downloads are blocked by browser settings.
-  a.click();
-  status('Selesai. Unduhan MP4 dimulai otomatis. Jika belum masuk, klik Unduh ulang MP4.');
+  const auto=document.createElement('a');auto.href=a.href;auto.download=a.download;auto.style.display='none';document.body.appendChild(auto);
+  auto.click();setTimeout(()=>auto.remove(),1500);
+  status('Selesai. Unduhan MP4 dimulai otomatis ke folder unduhan browser. Jika belum masuk, klik Unduh ulang MP4.');
 }
 async function run(fn){
   if(busy)return;busy=true;abort=false;pause();setRenderProgress(0);$('download').hidden=true;$('cancel').disabled=false;
-  const locked=['a','b','load','example','play','pause',...ids,'html','audio','url','undo','redo','font','size','color','bold','align','opacity','front','duplicate','delete','effect','exit','appear','exportProject','importProject','addText','addImage','addShape','addIcon','addAudio','sceneDuration','split','sceneCopy','sceneLeft','sceneDelete','playhead'];
+  const locked=['a','captureFallback','b','load','example','play','pause',...ids,'html','audio','url','undo','redo','font','size','color','bold','align','opacity','front','duplicate','delete','effect','exit','appear','exportProject','importProject','addText','addImage','addShape','addIcon','addAudio','sceneDuration','split','sceneCopy','sceneLeft','sceneDelete','playhead'];
   for(const id of locked)$(id).disabled=true;
-  try{const blob=await fn();if(!abort&&blob)await result(blob);}
-  catch(e){status(e.message||String(e));}
+  try{const blob=await fn();if(!abort&&blob){await result(blob);if(fn===recordDirect)$('captureFallback').hidden=false;}}
+  catch(e){status(e.message||String(e));if(e.directUnsupported&&!abort)$('captureFallback').hidden=false;}
   finally{busy=false;$('cancel').disabled=true;for(const id of locked)$(id).disabled=false;support();}
 }
 
 $('cancel').onclick=()=>{abort=true;status('Membatalkan…')};
-$('a').onclick=()=>run(async()=>{
+async function recordTab(){
   if(!source)throw Error('Muat HTML terlebih dahulu.');
   const c=config(), {outputDuration}=timings(c.d,c.speed);
   if(!navigator.mediaDevices?.getDisplayMedia||!window.MediaRecorder)throw Error('Screen capture tidak tersedia. Gunakan Chrome desktop.');
@@ -158,7 +159,7 @@ $('a').onclick=()=>run(async()=>{
     const f=tab.document.querySelector('iframe');
     f.style.width=c.w+'px';f.style.height=c.h+'px';
     const size=()=>{f.style.transform=`scale(${tab.innerWidth/c.w},${tab.innerHeight/c.h})`};tab.onresize=size;size();
-    const loaded=new Promise(r=>f.onload=r);if(source.html!==undefined)f.srcdoc=source.html;else f.src=source.url;
+    const loaded=new Promise((resolve,reject)=>{f.onload=()=>{try{watchProgress(f.contentDocument,true);resolve()}catch(e){reject(e)}}});loaded.catch(()=>{});if(source.html!==undefined)f.srcdoc=source.html;else f.src=source.captureUrl||source.url;
     status('Pilih tab Capture Animation. Jangan pilih tab Studio.');
     const captureOptions={video:{width:c.w,height:c.h,frameRate:c.fps},audio:false,selfBrowserSurface:'exclude',monitorTypeSurfaces:'exclude'};
     try{stream=await navigator.mediaDevices.getDisplayMedia(captureOptions)}
@@ -178,7 +179,7 @@ $('a').onclick=()=>run(async()=>{
     const track=stream.getVideoTracks()[0];if(!track)throw Error('Tidak ada video yang dibagikan.');
     if(track.getSettings().displaySurface&&track.getSettings().displaySurface!=='browser')throw Error('Pilih tab Capture Animation, bukan layar atau jendela.');
     if(captureHandle&&typeof track.getCaptureHandle==='function'&&((track.getCaptureHandle()?.handle&&track.getCaptureHandle().handle!==captureHandle)||(!track.getCaptureHandle()?.handle&&location.protocol==='https:')))throw Error('Tab yang dipilih bukan Capture Animation. Silakan ulangi ekspor.');
-    await loaded;await f.contentWindow.ready;await f.contentDocument.fonts.ready;watchProgress(f.contentDocument);
+    await loaded;await f.contentWindow.ready;await f.contentDocument.fonts.ready;watchProgress(f.contentDocument,true);
     // Keep the capture pipeline in the visible capture tab so the studio may remain in the background.
     v=tab.document.createElement('video');v.srcObject=stream;v.muted=true;await v.play();
     const canvas=tab.document.createElement('canvas');canvas.width=c.w;canvas.height=c.h;
@@ -198,7 +199,7 @@ $('a').onclick=()=>run(async()=>{
     const done=new Promise(r=>{rec.onstop=r;rec.onerror=e=>{recordingError=e.error||Error('Perekaman gagal.');r();}});
     const nextPaint=()=>new Promise(r=>{if(tab.closed||abort){r();return;}let settled=false;const end=()=>{if(settled)return;settled=true;clearTimeout(timer);r();};const timer=setTimeout(end,100);try{tab.requestAnimationFrame(end)}catch{end();}});
     if(typeof f.contentWindow.seek==='function'){await editorFrame(f,0);await nextPaint();await nextPaint();}
-    else {const ready=new Promise(r=>f.onload=r);if(source.html!==undefined)f.srcdoc=source.html;else f.src=source.url;await ready;watchProgress(f.contentDocument);apply(f,0);}
+    else {const ready=new Promise(r=>f.onload=r);if(source.html!==undefined)f.srcdoc=source.html;else f.src=source.captureUrl||source.url;await ready;watchProgress(f.contentDocument,true);apply(f,0);await nextPaint();await nextPaint();}
     if(abort)throw Error('Rekaman dibatalkan.');
     g.drawImage(v,0,0,c.w,c.h);
     const start=performance.now();rec.start(250);
@@ -230,7 +231,189 @@ $('a').onclick=()=>run(async()=>{
     if(tab&&!tab.closed)tab.close();
     // run() initiates the actual download in the studio after this cleanup.
   }
-});
+}
+
+
+// One-click local export for self-contained DOM/SVG animations.
+// Unsupported snapshot features raise a visible error and retain the original tab-capture route.
+function directError(message){const e=Error(message+' Gunakan Unduh MP4 via rekam tab.');e.directUnsupported=true;return e;}
+const XHTML='http://www.w3.org/1999/xhtml',SVGNS='http://www.w3.org/2000/svg';
+function exportMime(){
+  if(!window.MediaRecorder)throw Error('MediaRecorder tidak tersedia. Gunakan Chrome desktop.');
+  const options=audioFile?['video/mp4;codecs=avc1.420033,mp4a.40.2','video/mp4']:['video/mp4;codecs=avc1.420033','video/mp4'];
+  const mime=options.find(t=>MediaRecorder.isTypeSupported(t));
+  if(!mime)throw Error('Browser tidak mendukung perekaman MP4. Gunakan Chrome desktop terbaru.');
+  return mime;
+}
+function inlineSnapshotURL(value,d){
+  return value.replace(/url[(]([^)]+)[)]/gi,(full,raw)=>{
+    const u=raw.trim().replace(/^['"]|['"]$/g,'');
+    if(u.startsWith('data:')||u.startsWith('#'))return full;
+    try{const parsed=new URL(u,d.baseURI),base=new URL(d.URL);if(parsed.hash&&parsed.origin===base.origin&&parsed.pathname===base.pathname&&parsed.search===base.search&&d.getElementById(parsed.hash.slice(1)))return 'url("'+parsed.hash+'")';}catch{}
+    throw directError('Ada aset CSS eksternal yang tidak dapat dirasterisasi langsung.');
+  });
+}
+function snapshotStyle(original,copy,d,rules,counter){
+  const win=d.defaultView;
+  const computed=win.getComputedStyle(original);
+  if(!copy.style)return;
+  // Use actual computed layout at this animation frame, not running animations in the SVG.
+  for(const prop of Array.from(computed)){
+    if(prop.startsWith('--'))continue;
+    if(prop.startsWith('animation')||prop.startsWith('transition'))continue;
+    let val=computed.getPropertyValue(prop);
+    if(val.includes('url('))val=inlineSnapshotURL(val,d);
+    if(val)try{copy.style.setProperty(prop,val);}catch{}
+  }
+  copy.style.setProperty('animation','none','important');
+  copy.style.setProperty('transition','none','important');
+  // Generated CSS content is copied so labels and decoration are not accidentally lost.
+  if(original.namespaceURI===XHTML){
+    for(const pseudo of ['::before','::after']){
+      const st=win.getComputedStyle(original,pseudo),content=st.content;
+      if(!content||content==='none'||content==='normal')continue;
+      let marker=copy.getAttribute('data-studio-raster-id');
+      if(!marker){marker='sr'+counter.n++;copy.setAttribute('data-studio-raster-id',marker);}
+      let css='';
+      for(const prop of Array.from(st)){
+        if(prop.startsWith('--')||prop.startsWith('animation')||prop.startsWith('transition'))continue;
+        let val=st.getPropertyValue(prop);
+        if(val.includes('url('))val=inlineSnapshotURL(val,d);
+        if(val)css+=prop+':'+val+';';
+      }
+      rules.push('[data-studio-raster-id="'+marker+'"]'+pseudo+'{'+css+'animation:none!important;transition:none!important;}');
+    }
+  }
+}
+function snapshotNode(original,target,d,rules,counter){
+  if(original.nodeType===3)return target.createTextNode(original.nodeValue);
+  if(original.nodeType!==1)return null;
+  const tag=original.localName.toLowerCase();
+  if(['script','style','link','meta','title','noscript'].includes(tag))return null;
+  if(original.hasAttribute('data-studio-progress-hidden')){
+    // Keep a layout placeholder if the original progress control affects layout.
+    const copy=target.importNode(original,false);
+    snapshotStyle(original,copy,d,rules,counter);
+    copy.style.setProperty('opacity','0','important');
+    copy.style.setProperty('visibility','hidden','important');
+    return copy;
+  }
+  if(['iframe','object','embed','video','audio'].includes(tag)||original.shadowRoot)throw directError('HTML menggunakan media tertanam atau Shadow DOM.');
+  let copy=target.importNode(original,false);
+  for(const attr of Array.from(copy.attributes||[]))if(attr.name.toLowerCase().startsWith('on'))copy.removeAttribute(attr.name);
+  if(tag==='canvas'){
+    // Preserve drawn 2D canvases; inaccessible/tainted content is sent to tab capture.
+    try{if(!original.getContext('2d'))throw Error('Kanvas bukan 2D');const uri=original.toDataURL('image/png');if(!uri||uri==='data:,')throw Error();copy=target.createElementNS(XHTML,'img');copy.setAttribute('src',uri);}
+    catch{throw directError('Kanvas sumber tidak dapat dibaca langsung.');}
+  }else if(tag==='img'){
+    const uri=original.currentSrc||original.src||'';
+    if(!uri.startsWith('data:'))throw directError('Gambar sumber belum tertanam sebagai data URI.');
+    copy.setAttribute('src',uri);copy.removeAttribute('srcset');copy.removeAttribute('loading');
+  }else if(tag==='image'||tag==='use'){
+    const href=original.getAttribute('href')||original.getAttributeNS('http://www.w3.org/1999/xlink','href')||'';
+    if(href&&!href.startsWith('#')&&!href.startsWith('data:'))throw directError('SVG memiliki aset gambar eksternal.');
+  }
+  if(tag==='input'){copy.setAttribute('value',original.value);if(original.checked)copy.setAttribute('checked','');else copy.removeAttribute('checked');}
+  if(tag==='textarea')copy.textContent=original.value;
+  if(tag==='option'){if(original.selected)copy.setAttribute('selected','');else copy.removeAttribute('selected');}
+  snapshotStyle(original,copy,d,rules,counter);
+  if(tag!=='canvas'&&tag!=='textarea')for(const child of original.childNodes){
+    const c=snapshotNode(child,target,d,rules,counter);if(c)copy.appendChild(c);
+  }
+  return copy;
+}
+function svgSnapshot(d,w,h){
+  if(d.fonts&&d.fonts.size>0)throw directError('HTML memakai font web khusus; rekam tab mempertahankan font aslinya.');
+  if(!d.body)throw directError('Dokumen sumber tidak dapat dirasterisasi.');
+  const target=document.implementation.createDocument(SVGNS,'svg',null),svg=target.documentElement;
+  svg.setAttribute('width',w);svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  const fo=target.createElementNS(SVGNS,'foreignObject');fo.setAttribute('width','100%');fo.setAttribute('height','100%');svg.appendChild(fo);
+  const wrap=target.createElementNS(XHTML,'div');fo.appendChild(wrap);
+  wrap.setAttribute('style','width:'+w+'px;height:'+h+'px;position:relative;overflow:hidden;');
+  const bg=d.defaultView.getComputedStyle(d.documentElement);
+  wrap.style.backgroundColor=bg.backgroundColor;
+  if(bg.backgroundImage&&bg.backgroundImage!=='none')wrap.style.backgroundImage=inlineSnapshotURL(bg.backgroundImage,d);
+  const rules=[],counter={n:0};
+  const body=snapshotNode(d.body,target,d,rules,counter);
+  if(!body)throw directError('Halaman HTML tidak memiliki konten.');
+  if(rules.length){const style=target.createElementNS(XHTML,'style');style.textContent=rules.join('\n');wrap.appendChild(style);}
+  wrap.appendChild(body);
+  return new XMLSerializer().serializeToString(svg);
+}
+async function paintDirectFrame(f,g,c,t){
+  await editorFrame(f,t);
+  const xml=svgSnapshot(f.contentDocument,c.w,c.h);
+  const image=new Image();
+  await new Promise((resolve,reject)=>{image.onload=resolve;image.onerror=()=>reject(directError('Browser gagal merasterisasi HTML ke kanvas.'));image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml);});
+  g.fillStyle='#fff';g.fillRect(0,0,c.w,c.h);g.drawImage(image,0,0,c.w,c.h);
+}
+async function recordDirect(){
+  if(!source||!det)throw directError('Animasi ini memerlukan rekam tab.');
+  const c=config(),dur=timings(c.d,c.speed).outputDuration,mime=exportMime();
+  let f,ctx,audioReady,node,stream,rec;
+  try{
+    if(audioFile){ctx=new AudioContext();audioReady=ctx.resume();audioReady.catch(()=>{});}
+    status('Menyiapkan render langsung…');
+    f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin');f.setAttribute('aria-hidden','true');
+    f.style.cssText='position:fixed;left:-'+(c.w+100)+'px;top:0;width:'+c.w+'px;height:'+c.h+'px;transform:none;border:0;pointer-events:none';
+    const loaded=new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(directError('Halaman render gagal dimuat.')),20000);
+      f.onload=()=>{clearTimeout(timer);resolve();};
+    });
+    if(source.html!==undefined)f.srcdoc=source.html;else f.src=source.captureUrl||source.url;
+    document.body.appendChild(f);await loaded;
+    const d=f.contentDocument;
+    if(!d?.body||typeof f.contentWindow.seek!=='function')throw directError('Halaman render tidak mendukung seek().');
+    await f.contentWindow.ready;await d.fonts.ready;
+    watchProgress(d,true);
+    const canvas=document.createElement('canvas');canvas.width=c.w;canvas.height=c.h;
+    const g=canvas.getContext('2d',{alpha:false});if(!g||!canvas.captureStream)throw directError('Canvas captureStream tidak tersedia.');
+    await paintDirectFrame(f,g,c,0);
+    try{g.getImageData(0,0,1,1);}catch{throw directError('Kanvas tidak dapat diekspor karena pembatasan aset browser.');}
+    if(abort)throw Error('Rekaman dibatalkan.');
+    stream=canvas.captureStream(c.fps);
+    const audio=await selectedAudio();
+    if(audio){
+      await audioReady;const dest=ctx.createMediaStreamDestination();
+      node=makeAudioNode(ctx,audio,c.d,c.speed,dest);stream.addTrack(dest.stream.getAudioTracks()[0]);
+    }
+    rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:c.rate,...(audio?{audioBitsPerSecond:192000}:{})});
+    const chunks=[];let recordingError;
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    const done=new Promise(r=>{rec.onstop=r;rec.onerror=e=>{recordingError=e.error||Error('Perekaman gagal.');r();}});
+    const start=performance.now();rec.start(250);
+    const audioStart=audio?startAudioNode(node,ctx,audio,c.d):null;
+    const elapsed=()=>audioStart!==null?ctx.currentTime-audioStart:(performance.now()-start)/1000;
+    let frameIndex=0;
+    while(!abort&&!recordingError&&elapsed()<dur){
+      const now=Math.max(0,elapsed()),i=Math.floor(now*c.fps);
+      if(i>frameIndex){
+        await paintDirectFrame(f,g,c,Math.min(c.d,now*c.speed));frameIndex=i;
+        progress(Math.min(elapsed(),dur),dur,start);
+      }
+      await new Promise(r=>setTimeout(r,Math.max(1,Math.min(10,1000/c.fps))));
+    }
+    if(rec.state!=='inactive')rec.stop();await done;
+    if(recordingError)throw recordingError;
+    if(abort)throw Error('Rekaman dibatalkan.');
+    return new Blob(chunks,{type:rec.mimeType||mime});
+  }catch(e){
+    if(!e.directUnsupported&&!abort&&e.name==='SecurityError')throw directError('Browser menolak rasterisasi HTML.');
+    throw e;
+  }finally{
+    if(rec?.state==='recording')rec.stop();
+    try{node?.stop()}catch{}
+    stream?.getTracks().forEach(t=>t.stop());
+    if(ctx&&ctx.state!=='closed')await ctx.close();f?.remove();
+  }
+}
+// Primary button requests a local encode first. No second download click is required.
+$('a').onclick=()=>{
+  $('captureFallback').hidden=true;
+  return run(source&&det?recordDirect:recordTab);
+};
+$('captureFallback').onclick=()=>run(recordTab);
+
 
 $('b').onclick=()=>status('Mode B memerlukan versi GitHub Pages dengan library muxer.');support();
 let edits={},added=[],scenes=[{start:0,d:10}],sceneIndex=0,selected=null,history=[],future=[],outline=null;
@@ -245,43 +428,69 @@ function locate(d,k){if(k.startsWith('@'))return d.querySelector('[data-editor-a
 const progressSelector = [
   'progress','[role="progressbar"]','input[type="range"]',
   '#progress','#progressBar','#progress-bar','#progressFill','#progressTrack','#progressContainer',
-  '#progressWrapper','#progress-container','#progress-track','#progress-fill',
+  '#progressWrapper','#progress-container','#progress-track','#progress-fill','#progressbar','#progressBarContainer','#progress-bar-container',
   '.progress','.progressBar','.progress-bar','.progressFill','.progressTrack','.progressContainer',
-  '.progress-container','.progress-wrapper','.progress-track','.progress-fill',
+  '.progress-container','.progress-wrapper','.progress-track','.progress-fill','.progressbar','.progress-bar-container',
   '#seekbar','#seekBar','#seek-bar','.seekbar','.seek-bar',
   '#playhead','.playhead','#scrubber','.scrubber','[data-progress-bar]','[data-playback-progress]',
   '[data-player-ui]','[data-render-hide]'
 ].join(',');
 function videoContent(e){return !!e.closest('[data-video-content]');}
-function isProgressControl(e){return !!e?.closest?.('[data-studio-progress-hidden]');}
+function isProgressControl(e){return !!e?.closest?.('[data-studio-progress-locked]');}
+// A separate capture document is used on export. Preview controls are visible and locked;
+// capture controls are invisible, including when the source generates them dynamically.
+const captureProgressDocs=new WeakSet();
+const progressObservers=new WeakMap();
+function setCaptureStyle(e,prop,value){
+  if(e.style.getPropertyValue(prop)!==value||e.style.getPropertyPriority(prop)!=='important')e.style.setProperty(prop,value,'important');
+}
 function protectProgress(d){
   if(!d?.documentElement)return;
+  const exporting=captureProgressDocs.has(d);
   if(!d.getElementById('__studio_progress_css')){
     const style=d.createElement('style');style.id='__studio_progress_css';
-    style.textContent='[data-studio-progress-hidden]{display:none !important;visibility:hidden !important;pointer-events:none !important;user-select:none !important;}';
+    style.textContent='[data-studio-progress-locked],[data-studio-progress-locked] *{user-select:none !important;-webkit-user-drag:none !important;cursor:default !important;}[data-studio-progress-hidden]{visibility:hidden !important;opacity:0 !important;pointer-events:none !important;}';
     (d.head||d.documentElement).appendChild(style);
   }
   for(const e of d.querySelectorAll(progressSelector)){
-    if(videoContent(e))continue;
-    if(e===d.documentElement||e===d.body)continue;
-    e.setAttribute('data-studio-progress-hidden','');
-    if(e.style.getPropertyValue('display')!=='none'||e.style.getPropertyPriority('display')!=='important')e.style.setProperty('display','none','important');
+    if(videoContent(e)||e===d.documentElement||e===d.body)continue;
+    if(!e.hasAttribute('data-studio-progress-locked'))e.setAttribute('data-studio-progress-locked','');
+    if(exporting){
+      if(!e.hasAttribute('data-studio-progress-hidden'))e.setAttribute('data-studio-progress-hidden','');
+      // Preserve the original layout, but make the bar and all of its descendants invisible.
+      setCaptureStyle(e,'transition','none');
+      setCaptureStyle(e,'visibility','hidden');
+      setCaptureStyle(e,'opacity','0');
+      setCaptureStyle(e,'pointer-events','none');
+    }
   }
-  // Native media controls are painted by the browser, not regular DOM elements.
-  for(const media of d.querySelectorAll('video[controls],audio[controls]')){
-    if(!videoContent(media))media.removeAttribute('controls');
+  // Native video/audio control chrome remains visible in the preview only.
+  if(exporting){
+    for(const media of d.querySelectorAll('video[controls],audio[controls]')){
+      if(!videoContent(media))media.removeAttribute('controls');
+    }
   }
 }
-const progressObservers=new WeakMap();
-function watchProgress(d){
+function watchProgress(d,exporting=false){
+  if(!d?.documentElement)return;
+  if(exporting)captureProgressDocs.add(d);
   protectProgress(d);
-  if(!d?.documentElement||progressObservers.has(d))return;
+  if(progressObservers.has(d))return;
   let queued=false;
   const observer=new MutationObserver(()=>{
     if(queued)return;queued=true;queueMicrotask(()=>{queued=false;protectProgress(d)});
   });
   observer.observe(d.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['class','id','role','type','controls','style']});
   progressObservers.set(d,observer);
+}
+function lockProgressInteractions(d){
+  // Cancel editing gestures on the actual control, not on the surrounding video content.
+  const stop=e=>{
+    if(!isProgressControl(e.target))return;
+    e.preventDefault();e.stopImmediatePropagation();
+    selected=null;mark();
+  };
+  for(const event of ['pointerdown','dblclick','dragstart','click','touchstart','keydown'])d.addEventListener(event,stop,{capture:true,passive:false});
 }
 
 const originals=new WeakMap();
@@ -290,7 +499,7 @@ async function editorFrame(f,t){for(const e of f.contentDocument.querySelectorAl
 function mark(){outline?.remove();if(!selected)return;const e=locate(doc(),selected);if(!e||isProgressControl(e)){selected=null;return;}const r=e.getBoundingClientRect();outline=doc().createElement('div');outline.dataset.editorUi='1';Object.assign(outline.style,{position:'fixed',left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px',border:'2px solid #7564ff',pointerEvents:'none',zIndex:2147483647});doc().body.append(outline);}
 function refresh(){apply(frame,+$('playhead').value);mark();drawScenes();persist();}
 function change(v){if(!selected||isProgressControl(locate(doc(),selected)))return;checkpoint();const e=edits[selected]??={};if(v.style){e.style={...e.style,...v.style};delete v.style;}Object.assign(e,v);refresh();}
-function bindFrame(){const d=doc();if(!d?.body)return;watchProgress(d);d.addEventListener('keydown',shortcuts);d.addEventListener('pointerdown',ev=>{if(busy||playing||ev.target===d.body||ev.target===d.documentElement||isProgressControl(ev.target))return;ev.preventDefault();selected=key(ev.target);mark();const sx=ev.clientX,sy=ev.clientY;const old={...edits[selected]};checkpoint();const move=e=>{const v=edits[selected]??={};if(ev.altKey)v.scale=Math.max(.1,(old.scale||1)+(e.clientX-sx)/200);else if(ev.shiftKey)v.rotation=(old.rotation||0)+e.clientX-sx;else{v.x=(old.x||0)+e.clientX-sx;v.y=(old.y||0)+e.clientY-sy;}apply(frame,+$('playhead').value);mark();};d.addEventListener('pointermove',move);d.addEventListener('pointerup',()=>{d.removeEventListener('pointermove',move);persist();},{once:true});});d.addEventListener('dblclick',e=>{if(!selected||isProgressControl(e.target))return;const el=locate(d,selected);if(el?.children.length)return status('Pilih elemen teks paling dalam.');const t=prompt('Edit teks',el?.textContent);if(t!==null)change({text:t});});}
+function bindFrame(){const d=doc();if(!d?.body)return;watchProgress(d);lockProgressInteractions(d);d.addEventListener('keydown',shortcuts);d.addEventListener('pointerdown',ev=>{if(busy||playing||ev.target===d.body||ev.target===d.documentElement||isProgressControl(ev.target))return;ev.preventDefault();selected=key(ev.target);mark();const sx=ev.clientX,sy=ev.clientY;const old={...edits[selected]};checkpoint();const move=e=>{const v=edits[selected]??={};if(ev.altKey)v.scale=Math.max(.1,(old.scale||1)+(e.clientX-sx)/200);else if(ev.shiftKey)v.rotation=(old.rotation||0)+e.clientX-sx;else{v.x=(old.x||0)+e.clientX-sx;v.y=(old.y||0)+e.clientY-sy;}apply(frame,+$('playhead').value);mark();};d.addEventListener('pointermove',move);d.addEventListener('pointerup',()=>{d.removeEventListener('pointermove',move);persist();},{once:true});});d.addEventListener('dblclick',e=>{if(!selected||isProgressControl(e.target))return;const el=locate(d,selected);if(el?.children.length)return status('Pilih elemen teks paling dalam.');const t=prompt('Edit teks',el?.textContent);if(t!==null)change({text:t});});}
 const originalLoad=load;load=async function(...args){await originalLoad(...args);edits={};added=[];history=[];future=[];scenes=[{start:0,d:config().d}];selected=null;sceneIndex=0;bindFrame();refresh();};
 for(const [id,prop] of [['font','fontFamily'],['size','fontSize'],['color','color'],['align','textAlign'],['opacity','opacity']])$(id).onchange=()=>change({style:{[prop]:$(id).value+(id==='size'?'px':'')}});
 $('bold').onclick=()=>change({style:{fontWeight:edits[selected]?.style?.fontWeight==='bold'?'normal':'bold'}});$('front').onclick=()=>change({style:{zIndex:'999',position:'relative'}});$('delete').onclick=()=>change({deleted:true});for(const id of ['effect','exit','appear'])$(id).onchange=()=>change({[id]:id==='appear'?+$(id).value:$(id).value});
