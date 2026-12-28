@@ -1,45 +1,436 @@
-<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTML to MP4 Studio</title><style> *{box-sizing:border-box}body{margin:0;background:#10151e;color:#e7edf5;font:15px system-ui}main{max-width:1100px;margin:auto;padding:28px}h1{font-size:32px}section{background:#1b2431;border:1px solid #344052;border-radius:12px;padding:20px;margin:16px 0}label{display:block;margin:10px 0}input,select,button{font:inherit;padding:9px;border-radius:6px;border:1px solid #536176;background:#111923;color:inherit}button{cursor:pointer;background:#245caa}button:disabled{opacity:.45;cursor:default}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}iframe{border:0;display:block;background:white;transform-origin:top left}#preview{overflow:hidden;margin:auto;background:#000}progress{width:100%}a{color:#9bc7ff}small{color:#b9c7d9}body.capture main{padding:0;margin:0;max-width:none}body.capture main>*:not(#screen){display:none}body.capture #screen{padding:0;margin:0;border:0;border-radius:0}body.capture #preview{margin:0}body.capture #controls{display:none}</style><style>body{background:#eef1f7;color:#263044}main{max-width:none;padding:12px 20px}h1{font-size:24px;margin:8px 0}section{background:white;border-color:#dce2ed;margin:8px 0;padding:12px}input,select,button{background:white;color:#263044;border-color:#d4dbe7}button:hover{background:#e6eaff}#a{background:#6555d9;color:white}small{color:#536176}#editorbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}#editorbar input{width:76px}#workspace{display:grid;grid-template-columns:130px 1fr;gap:12px}#tools button{display:block;width:100%;margin:5px 0}#preview{position:relative;box-shadow:0 5px 24px #0002}#scenes{display:flex;gap:8px;overflow:auto}#scenes button{min-width:100px;height:64px}#scenes .active{border:2px solid #6555d9;background:#edeaff}#status{color:#263044}#editorbar button{font-size:13px}</style><style id="theme-style">
-:root[data-theme="dark"]{color-scheme:dark;--bg:#101218;--panel:#191d27;--line:#343b4b;--fg:#edf0f7;--muted:#aab4c7;--control:#242a37;--accent:#8170ef}
-:root[data-theme="dark"] body{background:var(--bg);color:var(--fg)}
-:root[data-theme="dark"] section{background:var(--panel);border-color:var(--line)}
-:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] button{background:var(--control);color:var(--fg);border-color:var(--line)}
-:root[data-theme="dark"] button:hover{background:#36334f}
-:root[data-theme="dark"] #a{background:#6555d9;color:white}
-:root[data-theme="dark"] small,:root[data-theme="dark"] #status{color:var(--muted)}
-:root[data-theme="dark"] #scenes .active{background:#393052;border-color:var(--accent)}
-:root[data-theme="dark"] #preview{box-shadow:0 5px 24px #0008}
-:root[data-theme="dark"] input[type=range],:root[data-theme="dark"] progress{accent-color:var(--accent)}
-#renderProgress{clear:both;isolation:isolate;padding:16px 20px;border:1px solid #d4dbe7;user-select:none}
-#renderProgress.is-floating{position:fixed;bottom:14px;right:14px;width:min(430px,calc(100vw - 28px));box-sizing:border-box;z-index:2147483000;box-shadow:0 10px 42px #0007;border:1px solid #7867e7}
-#renderProgress #renderPercent{font-size:28px;color:#8b77ff;font-variant-numeric:tabular-nums}
-#renderProgress #renderMethod{font-weight:700;margin-bottom:2px}
-#renderProgress #renderDetails{margin:4px 0 8px;font-size:13px}
-#renderProgress #status{overflow-wrap:anywhere;font-size:12px}
-#renderProgressHead{display:flex;align-items:center;justify-content:space-between;gap:12px}
-#renderProgressHead h3{margin:0 0 12px;font-size:16px}
-#renderPercent{font-weight:700;font-variant-numeric:tabular-nums}
-#renderProgress progress{display:block;height:12px;width:100%;pointer-events:none;accent-color:#6555d9}
-#renderProgress .renderActions{display:flex;gap:12px;align-items:center;margin-top:12px}
-#renderProgress #download[hidden]{display:none}
-#playerPanel{padding:10px 12px;clear:both;user-select:none}
-#playerTransport{display:flex;align-items:center;gap:10px;flex-wrap:nowrap}
-#playerTransport button{min-width:64px;border-radius:18px;background:#128e91;color:#fff;border:0}
-#playerTransport button[hidden]{display:none}
-#playerTime{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:12px}
-#playerTransport #playhead{flex:1;width:auto;min-width:44px;max-width:none;margin:0;accent-color:#4288ee;cursor:pointer}
-#spaceHint{font-size:11px;white-space:nowrap}
-#controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
-@media(max-width:600px){#spaceHint{display:none}#playerTransport{gap:5px}#playerTransport button{min-width:52px}}
-#speedLabel{display:inline-flex;align-items:center;gap:7px;margin:0 5px}
-#speedInfo{display:inline-block;max-width:100%}
-#playheadLabel{font-size:13px}#playhead{width:100%;max-width:520px}
-:root[data-theme="dark"] #renderProgress{border-color:var(--line);background:var(--panel)}
-#themeToggle{float:right;margin:4px 0 8px 12px}body.capture #themeToggle{display:none}
-</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('videoStudioTheme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script><main><button id="themeToggle" type="button" aria-pressed="true">☀ Mode terang</button><h1>HTML to MP4 Studio</h1><p data-t="intro"></p><p> Edisi satu file: gunakan Chrome desktop terbaru. Ekspor MP4 langsung berjalan di browser tanpa berbagi layar. Jangan sembunyikan halaman ketika rendering. </p><section><div class="grid"><label>HTML <input id="html" type="file" accept=".html,.htm"></label><label>URL same-origin <input id="url" placeholder="URL (jika di-host)"></label><label>Audio <input id="audio" type="file" accept="audio/*,.m4a"></label></div><button id="load">Muat animasi</button> <button id="example">Contoh 10 detik</button><p id="mode"></p><div class="grid"><label>Resolusi <select id="resolution"><option>1920x1080</option><option>1280x720</option><option>1080x1920</option><option>1080x1080</option><option value="custom">Kustom</option></select></label><label>Lebar <input id="width" type="number" value="1920" min="2" max="7680"></label><label>Tinggi <input id="height" type="number" value="1080" min="2" max="7680"></label><label>FPS <select id="fps"><option>24</option><option selected>30</option><option>60</option></select></label><label>Durasi (detik) <input id="duration" type="number" value="10" min="0.1" step="0.1"></label><label>Bitrate (Mbps) <input id="bitrate" type="number" value="8" min="0.1" step="0.1"></label><label>Nama keluaran <input id="filename" value="animation"></label></div></section><section id="editorbar"><button id="undo">↶ Undo</button><button id="redo">↷ Redo</button><select id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>monospace</option></select><input id="size" type="number" value="48" title="Ukuran font"><input id="color" type="color" value="#ffffff"><button id="bold">Tebal</button><select id="align"><option>left</option><option>center</option><option>right</option></select><input id="opacity" type="number" min="0" max="1" step=".1" value="1" title="Opacity"><button id="front">Ke depan</button><button id="duplicate">Duplikat</button><button id="delete">Hapus</button><select id="effect"><option value="">Tanpa animasi</option><option>fade</option><option>slide</option><option>pop</option></select><select id="exit"><option value="">Tanpa keluar</option><option>fade</option><option>slide</option><option>pop</option></select><input id="appear" type="number" min="0" value="0" title="Waktu muncul"><button id="exportProject">Ekspor proyek</button><button id="importProject">Impor proyek</button></section><div id="workspace"><section id="tools"><button id="addText">+ Teks</button><button id="addImage">+ Gambar</button><button id="addShape">+ Bentuk</button><button id="addIcon">+ Ikon</button><button id="addAudio">+ Audio</button><small>Klik elemen asli untuk memilih. Geser untuk pindah; Alt+geser untuk ukuran; Shift+geser untuk putar. Klik ganda untuk teks.</small></section><section id="screen"><div id="preview"><iframe id="frame" sandbox="allow-scripts allow-same-origin"></iframe></div></section></div><section id="playerPanel" aria-label="Kontrol pemutaran video"><div id="playerTransport"><button id="play" type="button">Putar</button><button id="pause" type="button" hidden>Jeda</button><output id="playerTime" aria-label="Waktu video">0:00 / 0:10</output><input id="playhead" type="range" min="0" max="10" step="0.033" value="0" aria-label="Posisi pemutaran"><small id="spaceHint">Spasi = putar/jeda</small></div><div id="controls"><label id="speedLabel" for="speed">Kecepatan video &amp; audio <select id="speed" aria-label="Kecepatan video dan audio"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option></select></label> <small id="speedInfo" aria-live="polite"></small></div></section><section id="timelinePanel"><b>Timeline adegan</b><div id="scenes"></div><input id="sceneDuration" type="number" min="0.1" step="0.1" value="10"><button id="split">Potong di playhead</button><button id="sceneCopy">Duplikat</button><button id="sceneLeft">← Pindah</button><button id="sceneDelete">Hapus</button><p id="audioLane">Audio: belum dipilih</p></section><section><button id="a">Unduh MP4 (Fast Rendering)</button><p data-t="a"></p><small id="directHint">Klik sekali untuk ekspor otomatis dengan seluruh frame. Resolusi, FPS, bitrate dan durasi tetap sesuai pengaturan. Kecepatan render bergantung pada perangkat dan kompleksitas HTML. Sumber lintas-origin tanpa izin CORS tidak dapat diproses.</small><small>Jika audio ditambahkan, durasinya disesuaikan dengan video dan keduanya direkam sebagai satu MP4. Setelah selesai, unduhan dimulai otomatis.</small><button id="b">Fast Rendering (kompatibilitas)</button><p data-t="b"></p><button id="realtime">Ekspor real-time (opsional)</button><small>Khusus HTML tanpa kontrol waktu yang presisi. Real-time dapat kehilangan frame jika perangkat lambat; gunakan Fast Rendering untuk memproses setiap frame.</small><p id="support"></p></section><section id="renderProgress" aria-labelledby="renderProgressTitle"><div id="renderProgressHead"><h3 id="renderProgressTitle">Progres ekspor video</h3><output id="renderPercent" for="progress">0%</output></div><progress id="progress" aria-label="Progres ekspor video" max="100" value="0"></progress><p id="renderMethod" role="status">Siap untuk ekspor</p><p id="renderDetails" aria-live="polite">0% · menunggu</p><p id="status" role="status">Siap untuk ekspor.</p><small>Panel ini hanya untuk memantau ekspor; tidak masuk ke kanvas atau hasil MP4.</small><div class="renderActions"><button id="cancel" disabled>Batal</button> <button id="closeRender" hidden>Tutup panel</button> <a id="download" hidden>Unduh video</a></div><div id="cancelConfirm" hidden role="group" aria-label="Konfirmasi pembatalan"><p>Yakin ingin membatalkan ekspor? Progres yang sudah dirender akan hilang. Ekspor tetap berjalan sampai Anda mengonfirmasi.</p><button id="continueRender" type="button">Lanjutkan ekspor</button> <button id="confirmCancel" type="button">Ya, batalkan</button></div></section><section><h2>Kontrak animasi</h2><pre>window.seek(t) // detik; sync atau Promise
+<!doctype html><html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HTML to MP4 Studio</title><style id="theme-style">
+*{box-sizing:border-box}
+:root{
+ color-scheme:light;
+ --bg:#edf2f7;--bg-2:#e5edf4;--panel:#ffffff;--panel-2:#f5f8fb;--control:#f8fafc;--control-hover:#eaf1f7;
+ --line:#d7e1eb;--line-strong:#b9ccdc;--fg:#142639;--muted:#52677c;--subtle:#667e93;
+ --accent:#087f85;--accent-2:#2163bf;--accent-hover:#066c72;--accent-text:#fff;--accent-soft:#e0f4f3;--accent-line:#9bd7d7;
+ --danger:#ad3245;--danger-soft:#fff0f2;--stage:#dce6ef;--stage-dot:#b8cbdc;
+ --shadow:0 5px 18px #243b5310;--float-shadow:0 18px 60px #22394d35;
+ --radius:14px;--control-radius:8px
+}
+:root[data-theme="dark"]{
+ color-scheme:dark;
+ --bg:#090f1b;--bg-2:#0c1422;--panel:#111c2b;--panel-2:#152234;--control:#0d1827;--control-hover:#1d2e42;
+ --line:#26374b;--line-strong:#3a526b;--fg:#eef5fc;--muted:#a0b3c9;--subtle:#8299b2;
+ --accent:#47e0ce;--accent-2:#84aaff;--accent-hover:#75e9dd;--accent-text:#09292b;--accent-soft:#163a3d;--accent-line:#2c6966;
+ --danger:#ff9aa9;--danger-soft:#35232c;--stage:#0a1423;--stage-dot:#20364e;
+ --shadow:0 5px 20px #0002;--float-shadow:0 18px 65px #0009
+}
+html{min-width:320px;scrollbar-color:var(--line-strong) var(--bg);scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:14px/1.5 "Inter","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit}
+button,input:not([type=checkbox]):not([type=range]),select{min-height:38px;border:1px solid var(--line);border-radius:var(--control-radius);background:var(--control);color:var(--fg)}
+button{padding:8px 12px;font-size:12px;font-weight:650;line-height:1.25;cursor:pointer;transition:background .16s,border-color .16s,transform .16s;white-space:normal;text-align:center}
+button:hover:not(:disabled){background:var(--control-hover);border-color:var(--line-strong)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+input:not([type=checkbox]):not([type=range]),select{padding:8px 10px;min-width:0;width:100%;outline-color:var(--accent);font-size:13px}
+input[type=file]{font-size:11px!important;min-height:45px!important;padding:6px!important;cursor:pointer;max-width:100%}
+input[type=file]::file-selector-button{font:650 11px/1.2 "Segoe UI",system-ui,sans-serif;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:7px 8px;margin-right:7px;cursor:pointer}
+input[type=color]{width:100%!important;padding:5px!important;cursor:pointer;min-height:38px!important}
+input[type=checkbox],input[type=range]{accent-color:var(--accent);cursor:pointer}
+input::placeholder{color:var(--subtle);opacity:.9}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,p{margin:0}h1{font-size:19px;letter-spacing:-.035em;line-height:1.25;font-weight:720}h2,h3{font-size:14px;letter-spacing:-.015em;font-weight:680;line-height:1.3}
+small,.muted{color:var(--muted);font-size:11.5px;line-height:1.55}
+label.field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:11.5px;font-weight:600;color:var(--muted)}
+label.field input,label.field select{font-weight:500;color:var(--fg)}
+[hidden]{display:none!important}
+
+main{max-width:1800px;margin:auto;padding:14px 20px 24px}
+.studio-header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:1px 2px 14px;margin-bottom:14px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brandmark{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:linear-gradient(145deg,var(--accent),var(--accent-2));display:grid;place-items:center;box-shadow:0 0 0 4px var(--accent-soft)}
+.brandmark::before{content:"";width:19px;height:19px;border:1.5px solid var(--accent-text);border-radius:5px;grid-area:1/1}
+.brandmark::after{content:"";width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:8px solid var(--accent-text);grid-area:1/1;margin-left:3px}
+.brand-copy{min-width:0}.brand-copy small{display:block;font-size:11px;margin-top:3px;color:var(--muted)}
+.header-actions{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex-wrap:wrap}
+.header-actions button{min-height:36px;background:var(--panel)}
+#themeToggle{color:var(--accent);border-color:var(--accent-line);white-space:nowrap}
+.project-actions{display:flex;gap:7px;align-items:center}
+#workspace{display:grid;grid-template-columns:minmax(208px,244px) minmax(0,1fr) minmax(280px,318px);align-items:start;gap:14px}
+.studio-column{display:flex;flex-direction:column;gap:14px;min-width:0}
+.panel,section.panel{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 13px}
+.panel-heading>h2,.panel-heading>h3{display:flex;align-items:center;gap:8px;min-width:0}
+.panel-heading>h2::before,.panel-heading>h3::before{content:"";width:3px;height:14px;border-radius:3px;background:var(--accent);flex:0 0 3px}
+.panel-heading small{white-space:nowrap;font-size:10.5px}
+.field-stack{display:flex;flex-direction:column;gap:11px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.form-grid .full{grid-column:1/-1}
+.form-grid .field{min-width:0}
+.split-buttons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px;margin-top:12px}
+.primary,.primary:hover:not(:disabled){background:var(--accent);color:var(--accent-text);border-color:var(--accent)}
+.primary:hover:not(:disabled){background:var(--accent-hover);border-color:var(--accent-hover)}
+.secondary{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+#mode{font-size:11px;color:var(--accent);line-height:1.4;display:flex;align-items:flex-start;gap:7px;background:var(--accent-soft);border:1px solid var(--accent-line);padding:9px;margin-top:12px;border-radius:8px;overflow-wrap:anywhere}
+#mode::before{content:"";width:7px;height:7px;background:var(--accent);border-radius:50%;margin-top:4px;flex:none}
+.tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tools-grid button{display:flex;align-items:center;gap:7px;justify-content:flex-start;min-height:42px;text-align:left;white-space:nowrap;padding:8px 9px}
+.tools-grid button::before{content:attr(data-symbol);display:grid;place-items:center;font:650 12px/1 system-ui,sans-serif;border:1px solid var(--line-strong);border-radius:6px;color:var(--accent-2);background:var(--panel-2);width:23px;height:23px;flex:none}
+.tools-grid button:last-child{grid-column:1/-1}
+.tool-help{display:block;margin-top:11px;line-height:1.65}
+.tool-help kbd,#spaceHint kbd{font:inherit;border:1px solid var(--line-strong);background:var(--control);border-radius:4px;padding:1px 4px;color:var(--fg)}
+
+#screen{padding:0;overflow:hidden}
+#screen .panel-heading{margin:0;padding:13px 15px;border-bottom:1px solid var(--line)}
+#previewMeta{color:var(--muted);font:600 11px/1.4 "Consolas","Menlo",monospace}
+.stage-viewport{min-width:0;min-height:clamp(220px,40vh,500px);display:grid;place-items:center;padding:14px;overflow:hidden;background-color:var(--stage);background-image:radial-gradient(var(--stage-dot) .8px,transparent .9px);background-size:20px 20px}
+#preview{position:relative;flex:none;overflow:hidden;max-width:100%;background:#050911;box-shadow:0 8px 28px #0005;outline:1px solid var(--line-strong);border-radius:2px}
+#frame{border:0;display:block;background:white;transform-origin:top left}
+#previewEmpty{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;text-align:center;padding:16px;background:linear-gradient(145deg,#0e1c2e,#121f31 55%,#0b1827);color:#e1edf9;pointer-events:none}
+.empty-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #42647f;border-radius:12px;color:#73e3d5;background:#1b3445;font-size:17px;margin-bottom:3px}
+#previewEmpty strong{font-size:14px;font-weight:650;letter-spacing:-.02em}
+#previewEmpty small{font-size:11.5px;color:#a1b8ce;max-width:260px}
+#playerPanel{padding:12px 15px;border-top:1px solid var(--line);user-select:none}
+#playerTransport{display:flex;align-items:center;gap:11px;flex-wrap:nowrap}
+#playerTransport button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:68px;font-weight:700;background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+#play::before{content:"▶";font-size:10px}#pause::before{content:"Ⅱ";font-size:13px}
+#playerTransport button:hover:not(:disabled){background:var(--accent-hover)}
+#playerTime{white-space:nowrap;font:600 11.5px/1.4 "Consolas","Menlo",monospace;color:var(--fg)}
+#playerTransport #playhead{flex:1;width:100%;min-width:50px;height:19px;margin:0;background:transparent}
+#spaceHint{font-size:10px;white-space:nowrap}
+#controls{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;justify-content:space-between;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+#speedLabel{display:flex;align-items:center;gap:8px;margin:0;font-size:11px;font-weight:600;color:var(--muted)}
+#speed{min-height:34px;width:auto;min-width:104px;padding:6px 9px;font-size:12px}
+#speedInfo{max-width:100%;font-size:11px;line-height:1.35}
+
+#timelinePanel .panel-heading{margin-bottom:11px}
+#scenes{display:flex;gap:6px;min-height:64px;overflow:auto;padding:3px 1px 6px;scrollbar-width:thin}
+#scenes button{position:relative;flex:0 0 116px;min-height:56px;border:1px solid var(--line-strong);background:linear-gradient(180deg,var(--panel-2),var(--control));color:var(--muted);font-size:11.5px;font-weight:600;text-align:left;padding:9px;overflow:hidden}
+#scenes button::after{content:"";height:3px;position:absolute;bottom:0;left:0;right:0;background:var(--line-strong)}
+#scenes .active{border-color:var(--accent);color:var(--fg);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+#scenes .active::after{background:var(--accent)}
+.timeline-actions{display:flex;align-items:end;flex-wrap:wrap;gap:7px;margin-top:9px}
+.timeline-actions button{min-height:36px;font-size:11px;padding:8px 10px}
+.timeline-actions .field{width:96px}
+#sceneDuration{min-height:36px;padding:7px 9px;font-size:12px}
+#audioLane{font-size:11.5px;color:var(--muted);overflow-wrap:anywhere;border:1px solid var(--line);background:var(--panel-2);padding:8px 10px;margin-top:11px;border-radius:8px;display:flex;align-items:center;gap:8px}
+#audioLane::before{content:"♪";display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;color:var(--accent);background:var(--accent-soft);font-size:15px}
+.danger{color:var(--danger)!important}
+.danger:hover:not(:disabled){background:var(--danger-soft)!important;border-color:var(--danger)!important}
+
+#editorbar .panel-heading{margin-bottom:11px}
+.history{display:flex;gap:6px}
+.history button{min-height:33px;padding:7px 9px;font-size:11px}
+.editor-grid{display:grid;grid-template-columns:minmax(112px,1.9fr) minmax(72px,.8fr) minmax(42px,.55fr) minmax(71px,.8fr) minmax(78px,1fr) minmax(67px,.8fr);gap:8px;align-items:end}
+.editor-grid .field{gap:4px;font-size:10.5px}
+.editor-grid button{width:100%}
+#editorbar .editor-row{margin-top:10px;display:grid;grid-template-columns:minmax(105px,1.2fr) minmax(105px,1.2fr) minmax(80px,.85fr) minmax(0,2fr);gap:8px;align-items:end}
+.editorActions{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap}
+.editorActions button{min-height:37px;padding:7px 8px;font-size:11px;flex:1 1 auto}
+#appear{min-width:0}
+
+#exportPanel .panel-heading{margin-bottom:12px}
+.section-break{height:1px;background:var(--line);margin:14px 0}
+#exportRangeToggle{display:flex;align-items:center;gap:9px;margin:0 0 8px;font-size:12px;font-weight:650;color:var(--fg);cursor:pointer}
+#exportRangeToggle input{appearance:none;flex:none;width:35px;height:20px;border:1px solid var(--line-strong);border-radius:99px;background:var(--control);position:relative;margin:0;transition:background .15s,border-color .15s}
+#exportRangeToggle input::after{content:"";position:absolute;width:12px;height:12px;left:3px;top:3px;background:var(--subtle);border-radius:50%;transition:transform .15s}
+#exportRangeToggle input:checked{background:var(--accent);border-color:var(--accent)}
+#exportRangeToggle input:checked::after{background:var(--accent-text);transform:translateX(15px)}
+#exportRangeFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 2px}
+#exportRangeFields .field{font-size:10.5px}
+#exportRangeInfo{display:block;margin:7px 0 11px;font-size:11px;overflow-wrap:anywhere;line-height:1.45}
+#exportRangeInfo.invalid{color:var(--danger)}
+.export-buttons{display:flex;flex-direction:column;gap:7px}
+#a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;width:100%;margin:0;font-size:13px;letter-spacing:-.01em;font-weight:750;box-shadow:0 4px 15px var(--accent-soft)}
+#a::before{content:"↓";font-size:20px;line-height:1;font-weight:750}
+#b,#realtime{width:100%;font-size:11.5px;min-height:36px}
+#b{border-color:var(--accent-line);color:var(--accent)}
+#realtime{color:var(--muted)}
+#recoverPanel{border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:10px;padding:11px;margin-top:13px}
+#recoverPanel b{font-size:12px;color:var(--fg)}
+#recoverInfo{display:block;margin:6px 0 9px;overflow-wrap:anywhere;color:var(--fg)}
+#resumeExport{background:var(--accent);color:var(--accent-text);border-color:var(--accent);width:100%;margin-bottom:6px}
+#resumeExport:hover:not(:disabled){background:var(--accent-hover);color:var(--accent-text)}
+#discardExport{width:100%;color:var(--danger);margin:0}
+#recoveryNote{display:block;margin-top:11px;font-size:10.5px;padding:9px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;line-height:1.5;overflow-wrap:anywhere}
+.technical-info{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+details>summary{font-size:11.5px;font-weight:650;color:var(--muted);cursor:pointer;padding:1px 0}
+details>summary:hover{color:var(--accent)}
+.technical-info p,.technical-info small{display:block;margin-top:7px;color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere}
+#support{color:var(--muted);font-size:10.5px;margin:8px 0 0;line-height:1.45;overflow-wrap:anywhere}
+
+#renderProgress{clear:both;isolation:isolate;user-select:none;padding:14px}
+#renderProgress.is-floating{position:fixed;bottom:16px;right:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100vh - 32px);overflow:auto;z-index:2147483000;box-shadow:var(--float-shadow);background:var(--panel);border-color:var(--accent-line);border-radius:15px}
+#renderProgressHead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+#renderProgressHead h3{font-size:13.5px}
+#renderPercent{font-size:24px;color:var(--accent);font-weight:750;letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+#renderProgress progress{display:block;appearance:none;border:none;height:8px;width:100%;pointer-events:none;accent-color:var(--accent);border-radius:20px;overflow:hidden;background:var(--line)}
+#renderProgress progress::-webkit-progress-bar{background:var(--line);border-radius:99px}
+#renderProgress progress::-webkit-progress-value{background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:99px}
+#renderProgress progress::-moz-progress-bar{background:linear-gradient(90deg,var(--accent-2),var(--accent));border-radius:99px}
+#renderMethod{font-size:12px;font-weight:650;margin:10px 0 2px;overflow-wrap:anywhere}
+#renderDetails,#status{color:var(--muted);font-size:11px;line-height:1.5;overflow-wrap:anywhere;margin:3px 0}
+#checkpointState{display:block;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:7px;margin:10px 0;padding:8px;font-weight:600;font-size:11px;overflow-wrap:anywhere}
+#renderProgress .renderActions{display:flex;align-items:center;gap:7px;margin-top:11px;flex-wrap:wrap}
+#renderProgress .renderActions button,#download{font-size:11.5px;min-height:35px;padding:8px 10px}
+#pauseExport,#download{background:var(--accent);color:var(--accent-text);border-color:var(--accent);border-radius:8px;font-weight:700}
+#download{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#cancel,#confirmCancel{color:var(--danger)}
+#cancelConfirm{margin-top:9px;padding:9px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel-2)}
+#cancelConfirm p{font-size:11.5px;color:var(--muted);margin-bottom:9px}
+#cancelConfirm button{font-size:11px;margin:3px}
+
+.guide{margin-top:14px;padding:12px 15px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.guide>summary{font-weight:650;font-size:12px;color:var(--fg)}
+.guide-body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:11px}
+.guide-body h3{margin-bottom:6px}
+.guide-body p,.guide-body small{display:block;font-size:11.5px;color:var(--muted);line-height:1.6;margin-bottom:7px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;font:11.5px/1.55 "Consolas","Menlo",monospace;background:var(--control);color:var(--accent-2);border:1px solid var(--line);border-radius:8px;margin:8px 0;padding:10px}
+code{font-family:"Consolas","Menlo",monospace;color:var(--accent-2)}
+
+body.capture main{max-width:none;margin:0;padding:0}
+body.capture .studio-header,body.capture .left-column,body.capture .right-column,body.capture #timelinePanel,body.capture #editorbar,body.capture .guide,body.capture #playerPanel,body.capture #screen .panel-heading{display:none}
+body.capture #workspace{display:block}body.capture #screen{padding:0;border:0;border-radius:0;box-shadow:none}body.capture .stage-viewport{padding:0;min-height:0}body.capture #preview{margin:0;outline:none;box-shadow:none}
+
+@media(min-width:1600px){#workspace{grid-template-columns:250px minmax(0,1fr) 340px}.panel{padding:17px}}
+@media(max-width:1160px){
+ main{padding:12px 14px 20px}#workspace{gap:11px;grid-template-columns:minmax(188px,208px) minmax(0,1fr) minmax(262px,280px)}
+ .studio-column{gap:11px}.panel,section.panel{padding:12px}
+ #screen{padding:0}.panel-heading{margin-bottom:10px}.tools-grid{gap:6px}.tools-grid button{padding:7px 6px;gap:5px}
+ #spaceHint{display:none}.editor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #editorbar .editor-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .editorActions{grid-column:1/-1;justify-content:flex-start}.editorActions button{flex:1}
+}
+@media(max-width:990px){
+ #workspace{grid-template-columns:minmax(0,1fr) minmax(260px,300px)}
+ .left-column{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:start}
+ #sourcePanel .field-stack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #sourcePanel .field-stack .full-mobile{grid-column:1/-1}
+ .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stage-viewport{min-height:clamp(200px,40vh,430px)}
+}
+@media(max-width:700px){
+ main{padding:9px 10px 18px}.studio-header{gap:10px;align-items:flex-start;flex-wrap:wrap}
+ h1{font-size:17px}.brandmark{width:39px;height:39px;flex-basis:39px}
+ .header-actions{justify-content:flex-start;gap:6px}.header-actions button{min-height:33px;font-size:11px;padding:7px 9px}
+ #workspace{grid-template-columns:minmax(0,1fr)}
+ .left-column{grid-column:auto;grid-template-columns:minmax(0,1fr);gap:10px}.studio-column{gap:10px}.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tools-grid button:last-child{grid-column:auto}.tools-grid button{white-space:normal}
+ #sourcePanel .field-stack{grid-template-columns:minmax(0,1fr)}#sourcePanel .field-stack .full-mobile{grid-column:auto}
+ .stage-viewport{min-height:200px;padding:10px}
+ #playerPanel{padding:10px}.panel-heading{gap:5px}
+ #playerTransport{gap:7px}#playerTransport button{min-width:60px;padding:7px}#playerTime{font-size:10px}
+ .editor-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #exportRangeFields .field{font-size:11px}.guide-body{grid-template-columns:minmax(0,1fr)}
+ #renderProgress.is-floating{right:9px;bottom:9px;width:calc(100vw - 18px);max-height:calc(100vh - 18px)}
+}
+@media(max-width:360px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tools-grid button:last-child{grid-column:1/-1}.brand-copy small{font-size:10px}#playerTransport{gap:5px}#previewMeta{font-size:9.5px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+</style><script>try{document.documentElement.dataset.theme=localStorage.getItem('videoStudioTheme')||'dark'}catch{document.documentElement.dataset.theme='dark'}</script><main>
+  <header class="studio-header">
+    <div class="brand">
+      <div class="brandmark" aria-hidden="true"></div>
+      <div class="brand-copy">
+        <h1>HTML to MP4 Studio</h1>
+        <small>Video editor &amp; local rendering</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="project-actions">
+        <button id="importProject" type="button">Impor proyek</button>
+        <button id="exportProject" type="button">Ekspor proyek</button>
+      </div>
+      <button id="themeToggle" type="button" aria-pressed="true">☀ Mode terang</button>
+    </div>
+  </header>
+
+  <div id="workspace">
+    <aside class="studio-column left-column" aria-label="Sumber dan elemen video">
+      <section id="sourcePanel" class="panel">
+        <div class="panel-heading"><h2>Sumber video</h2></div>
+        <div class="field-stack">
+          <label class="field full-mobile" for="html">File HTML<input id="html" type="file" accept=".html,.htm"></label>
+          <label class="field" for="url">URL same-origin<input id="url" placeholder="URL (jika di-host)"></label>
+          <label class="field" for="audio">File audio<input id="audio" type="file" accept="audio/*,.m4a"></label>
+        </div>
+        <div class="split-buttons">
+          <button id="load" type="button" class="primary">Muat animasi</button>
+          <button id="example" type="button">Contoh 10 detik</button>
+        </div>
+        <p id="mode" role="status">Belum ada HTML dimuat</p>
+      </section>
+
+      <section id="tools" class="panel">
+        <div class="panel-heading"><h2>Tambah elemen</h2></div>
+        <div class="tools-grid">
+          <button id="addText" type="button" data-symbol="Aa">Teks</button>
+          <button id="addImage" type="button" data-symbol="▧">Gambar</button>
+          <button id="addShape" type="button" data-symbol="■">Bentuk</button>
+          <button id="addIcon" type="button" data-symbol="★">Ikon</button>
+          <button id="addAudio" type="button" data-symbol="♪">Audio</button>
+        </div>
+        <small class="tool-help">Klik elemen di preview untuk memilih. Geser untuk memindahkan, <kbd>Alt</kbd> + geser untuk mengubah ukuran, <kbd>Shift</kbd> + geser untuk memutar. Klik ganda teks untuk mengeditnya.</small>
+      </section>
+    </aside>
+
+    <div class="studio-column center-column">
+      <section id="screen" class="panel" aria-label="Preview video">
+        <div class="panel-heading">
+          <h2>Preview video</h2>
+          <output id="previewMeta" aria-label="Resolusi preview">1920 × 1080 · 30 FPS</output>
+        </div>
+        <div id="stageViewport" class="stage-viewport">
+          <div id="preview">
+            <iframe id="frame" sandbox="allow-scripts allow-same-origin" title="Preview animasi HTML"></iframe>
+            <div id="previewEmpty">
+              <div class="empty-mark" aria-hidden="true">▶</div>
+              <strong>Belum ada video</strong>
+              <small>Pilih file HTML atau muat contoh untuk memulai.</small>
+            </div>
+          </div>
+        </div>
+        <section id="playerPanel" aria-label="Kontrol pemutaran video">
+          <div id="playerTransport">
+            <button id="play" type="button">Putar</button>
+            <button id="pause" type="button" hidden>Jeda</button>
+            <output id="playerTime" aria-label="Waktu video">0:00 / 0:10</output>
+            <input id="playhead" type="range" min="0" max="10" step="0.033" value="0" aria-label="Posisi pemutaran">
+            <small id="spaceHint"><kbd>Spasi</kbd> putar/jeda</small>
+          </div>
+          <div id="controls">
+            <label id="speedLabel" for="speed">Kecepatan video &amp; audio
+              <select id="speed" aria-label="Kecepatan video dan audio">
+                <option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="1" selected>1× (normal)</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option><option value="4">4×</option>
+              </select>
+            </label>
+            <small id="speedInfo" aria-live="polite"></small>
+          </div>
+        </section>
+      </section>
+
+      <section id="timelinePanel" class="panel">
+        <div class="panel-heading"><h2>Timeline adegan</h2></div>
+        <div id="scenes"></div>
+        <div class="timeline-actions">
+          <label class="field" for="sceneDuration">Durasi (detik)<input id="sceneDuration" type="number" min="0.1" step="0.1" value="10"></label>
+          <button id="split" type="button">Potong di playhead</button>
+          <button id="sceneCopy" type="button">Duplikat</button>
+          <button id="sceneLeft" type="button">← Pindah</button>
+          <button id="sceneDelete" type="button" class="danger">Hapus</button>
+        </div>
+        <p id="audioLane">Audio: belum dipilih</p>
+      </section>
+
+      <section id="editorbar" class="panel">
+        <div class="panel-heading">
+          <h2>Edit elemen</h2>
+          <div class="history">
+            <button id="undo" type="button" title="Undo (Ctrl+Z)">↶ Undo</button>
+            <button id="redo" type="button" title="Redo (Ctrl+Y)">↷ Redo</button>
+          </div>
+        </div>
+        <div class="editor-grid">
+          <label class="field" for="font">Font<select id="font"><option>Arial</option><option>Georgia</option><option>Verdana</option><option>monospace</option></select></label>
+          <label class="field" for="size">Ukuran<input id="size" type="number" value="48" title="Ukuran font"></label>
+          <label class="field" for="color">Warna<input id="color" type="color" value="#ffffff"></label>
+          <label class="field" for="bold">Gaya<button id="bold" type="button">Tebal</button></label>
+          <label class="field" for="align">Perataan<select id="align"><option value="left">Kiri</option><option value="center">Tengah</option><option value="right">Kanan</option></select></label>
+          <label class="field" for="opacity">Opasitas<input id="opacity" type="number" min="0" max="1" step=".1" value="1" title="Opacity"></label>
+        </div>
+        <div class="editor-row">
+          <label class="field" for="effect">Animasi masuk<select id="effect"><option value="">Tanpa animasi</option><option>fade</option><option>slide</option><option>pop</option></select></label>
+          <label class="field" for="exit">Animasi keluar<select id="exit"><option value="">Tanpa keluar</option><option>fade</option><option>slide</option><option>pop</option></select></label>
+          <label class="field" for="appear">Muncul (detik)<input id="appear" type="number" min="0" value="0" title="Waktu muncul"></label>
+          <div class="editorActions">
+            <button id="front" type="button">Ke depan</button>
+            <button id="duplicate" type="button">Duplikat</button>
+            <button id="delete" type="button" class="danger">Hapus</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="studio-column right-column" aria-label="Pengaturan dan progres ekspor">
+      <section id="exportPanel" class="panel">
+        <div class="panel-heading"><h2>Pengaturan ekspor</h2><small>MP4 / H.264</small></div>
+        <div class="form-grid">
+          <label class="field full" for="resolution">Resolusi<select id="resolution"><option>1920x1080</option><option>1280x720</option><option>1080x1920</option><option>1080x1080</option><option value="custom">Kustom</option></select></label>
+          <label class="field" for="width">Lebar (px)<input id="width" type="number" value="1920" min="2" max="7680"></label>
+          <label class="field" for="height">Tinggi (px)<input id="height" type="number" value="1080" min="2" max="7680"></label>
+          <label class="field" for="fps">FPS<select id="fps"><option>24</option><option selected>30</option><option>60</option></select></label>
+          <label class="field" for="bitrate">Bitrate (Mbps)<input id="bitrate" type="number" value="8" min="0.1" step="0.1"></label>
+          <label class="field" for="duration">Durasi (detik)<input id="duration" type="number" value="10" min="0.1" step="0.1"></label>
+          <label class="field" for="filename">Nama keluaran<input id="filename" value="animation"></label>
+        </div>
+        <div class="section-break"></div>
+        <label id="exportRangeToggle" for="partialExport"><input id="partialExport" type="checkbox">Unduh sebagian durasi</label>
+        <div id="exportRangeFields" hidden>
+          <label class="field" for="exportStart">Mulai (mm:ss / detik)<input id="exportStart" type="text" inputmode="text" placeholder="0:00" autocomplete="off" disabled></label>
+          <label class="field" for="exportEnd">Selesai (mm:ss / detik)<input id="exportEnd" type="text" inputmode="text" placeholder="Akhir video" autocomplete="off" disabled></label>
+        </div>
+        <small id="exportRangeInfo" aria-live="polite">Seluruh durasi video akan diunduh.</small>
+        <div class="export-buttons">
+          <button id="a" type="button" class="primary">Unduh MP4 (Fast Rendering)</button>
+          <button id="b" type="button">Fast Rendering (kompatibilitas)</button>
+          <button id="realtime" type="button">Ekspor real-time (opsional)</button>
+        </div>
+        <div id="recoverPanel" hidden role="group" aria-label="Pemulihan ekspor">
+          <b id="recoverTitle">Ekspor tersimpan</b>
+          <small id="recoverInfo" aria-live="polite"></small>
+          <button type="button" id="resumeExport">Lanjutkan ekspor tersimpan</button>
+          <button type="button" id="discardExport">Hapus progres tersimpan</button>
+        </div>
+        <small id="recoveryNote">Fast Rendering menyimpan checkpoint otomatis di perangkat ini. Mode real-time tidak mendukung pemulihan antar sesi.</small>
+        <p id="support"></p>
+        <details class="technical-info">
+          <summary>Informasi metode ekspor</summary>
+          <p data-t="a"></p>
+          <small id="directHint">Klik sekali untuk ekspor otomatis dengan seluruh frame dalam rentang yang dipilih. Resolusi, FPS, bitrate dan durasi mengikuti pengaturan. Kecepatan render bergantung pada perangkat dan kompleksitas HTML. Sumber lintas-origin tanpa izin CORS tidak dapat diproses.</small>
+          <small>Jika audio ditambahkan, durasinya disesuaikan dengan video dan keduanya direkam sebagai satu MP4. Setelah selesai, unduhan dimulai otomatis.</small>
+          <p data-t="b"></p>
+          <small>Khusus HTML tanpa kontrol waktu yang presisi. Real-time dapat kehilangan frame jika perangkat lambat; gunakan Fast Rendering untuk memproses setiap frame.</small>
+        </details>
+      </section>
+
+      <section id="renderProgress" class="panel" aria-labelledby="renderProgressTitle">
+        <div id="renderProgressHead"><h3 id="renderProgressTitle">Progres ekspor</h3><output id="renderPercent" for="progress">0%</output></div>
+        <progress id="progress" aria-label="Progres ekspor video" max="100" value="0"></progress>
+        <p id="renderMethod" role="status">Siap untuk ekspor</p>
+        <p id="renderDetails" aria-live="polite">0% · menunggu</p>
+        <p id="status" role="status">Siap untuk ekspor.</p>
+        <small id="checkpointState" aria-live="polite" hidden></small>
+        <div class="renderActions">
+          <button id="pauseExport" type="button" hidden>Jeda &amp; simpan</button>
+          <button id="cancel" type="button" disabled>Batal</button>
+          <button id="closeRender" type="button" hidden>Tutup panel</button>
+          <a id="download" hidden>Unduh video</a>
+        </div>
+        <div id="cancelConfirm" hidden role="group" aria-label="Konfirmasi pembatalan">
+          <p>Yakin ingin menghentikan ekspor? Checkpoint Fast Rendering yang sudah disimpan tetap aman dan dapat dilanjutkan; frame yang belum tersimpan akan diulang. Mode real-time tidak menyimpan checkpoint. Ekspor tetap berjalan sampai Anda mengonfirmasi.</p>
+          <button id="continueRender" type="button">Lanjutkan ekspor</button>
+          <button id="confirmCancel" type="button">Ya, batalkan</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <details class="guide">
+    <summary>Panduan penggunaan &amp; kontrak animasi HTML</summary>
+    <div class="guide-body">
+      <div>
+        <h3>Penggunaan studio</h3>
+        <p data-t="intro"></p>
+        <p>Edisi satu file: gunakan Chrome desktop terbaru. Ekspor MP4 langsung berjalan di browser tanpa berbagi layar. Jangan sembunyikan halaman ketika rendering.</p>
+        <small>Panel pemutaran bawaan yang dikenali dipisahkan dari kanvas dan digantikan oleh panel pemutaran Studio. Panel tersebut terkunci pada antarmuka dan tidak ikut dalam MP4. Untuk grafik progres yang memang bagian dari desain, beri atribut <code>data-video-content</code> pada elemen HTML aslinya. Kontrol khusus dapat ditandai <code>data-render-hide</code>.</small>
+        <small>Panel progres hanya untuk pemantauan ekspor; tidak masuk ke hasil MP4.</small>
+      </div>
+      <div>
+        <h3>Kontrak animasi</h3>
+        <pre>window.seek(t) // detik; sync atau Promise
 window.DURATION = 10
 window.FPS = 30
 window.ready = Promise.resolve()
-?render=1</pre><p data-t="contract"></p><p><small>Panel pemutaran bawaan yang dikenali dipisahkan dari kanvas dan digantikan oleh panel pemutaran Studio. Panel tersebut terkunci pada antarmuka dan tidak ikut dalam MP4. Untuk grafik progres yang memang bagian dari desain, beri atribut <code>data-video-content</code> pada elemen HTML aslinya. Kontrol khusus dapat ditandai <code>data-render-hide</code>.</small></p><p><details><summary>Snippet adaptor</summary><pre id="adapter"></pre></details></p></section></main><script>(()=>{const b=document.getElementById('themeToggle'),r=document.documentElement;function sync(){const d=r.dataset.theme==='dark';b.textContent=d?'☀ Mode terang':'☾ Mode gelap';b.setAttribute('aria-pressed',String(d))}b.addEventListener('click',()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('videoStudioTheme',r.dataset.theme)}catch{}sync()});sync()})();</script><script>const EXAMPLE="<!doctype html><html><meta charset=\"utf-8\"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10263b}#ball{position:absolute;width:12vmin;height:12vmin;border-radius:50%;background:#66e1ca;top:44%;left:0}h1{position:absolute;top:12%;width:100%;text-align:center;color:white;font: bold 6vmin system-ui}<\/style><h1>HTML Animation<\/h1><div id=\"ball\"><\/div><script>window.DURATION=10;window.FPS=30;window.ready=document.fonts.ready;window.seek=t=>{document.getElementById('ball').style.left=(44+38*Math.sin(t*Math.PI/5))+'%'};seek(0);<\/script><\/html>\n";document.getElementById("adapter").textContent="// Tempel setelah inisialisasi animasi CSS/WAAPI. Tidak mengendalikan timer JS.\nwindow.ready = document.fonts.ready;\nwindow.seek = async function(t) {\n  await window.ready;\n  document.getAnimations().forEach(a => { a.pause(); a.currentTime=t*1000; });\n};\n";
+?render=1</pre>
+        <p data-t="contract"></p>
+        <details><summary>Snippet adaptor</summary><pre id="adapter"></pre></details>
+      </div>
+    </div>
+  </details>
+</main><script>(()=>{const b=document.getElementById('themeToggle'),r=document.documentElement;function sync(){const d=r.dataset.theme==='dark';b.textContent=d?'☀ Mode terang':'☾ Mode gelap';b.setAttribute('aria-pressed',String(d))}b.addEventListener('click',()=>{r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('videoStudioTheme',r.dataset.theme)}catch{}sync()});sync()})();</script><script>const EXAMPLE="<!doctype html><html><meta charset=\"utf-8\"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10263b}#ball{position:absolute;width:12vmin;height:12vmin;border-radius:50%;background:#66e1ca;top:44%;left:0}h1{position:absolute;top:12%;width:100%;text-align:center;color:white;font: bold 6vmin system-ui}<\/style><h1>HTML Animation<\/h1><div id=\"ball\"><\/div><script>window.DURATION=10;window.FPS=30;window.ready=document.fonts.ready;window.seek=t=>{document.getElementById('ball').style.left=(44+38*Math.sin(t*Math.PI/5))+'%'};seek(0);<\/script><\/html>\n";document.getElementById("adapter").textContent="// Tempel setelah inisialisasi animasi CSS/WAAPI. Tidak mengendalikan timer JS.\nwindow.ready = document.fonts.ready;\nwindow.seek = async function(t) {\n  await window.ready;\n  document.getAnimations().forEach(a => { a.pause(); a.currentTime=t*1000; });\n};\n";
 const lang = {intro:'Konversi lokal. Gunakan hanya HTML tepercaya; skrip HTML dapat berjalan dengan akses origin situs.',a:'Klik untuk render langsung ke MP4. Setelah selesai file otomatis diunduh. Jangan sembunyikan halaman selama render.',b:'Gunakan mode kompatibilitas jika mode Fast utama mengalami masalah. Keduanya memproses seluruh frame dan pengaturan kualitas yang sama; membutuhkan seek() atau slider presisi serta WebCodecs H.264/AAC.',contract:'Tanpa seek(), render langsung mengikuti pemutaran asli; pencarian waktu dan kecepatan deterministik tidak tersedia. Adaptor CSS tidak otomatis mengendalikan simulasi JavaScript.'};
 
 const $=id=>document.getElementById(id), ids=['resolution','width','height','fps','duration','bitrate','filename','speed'];
@@ -55,8 +446,57 @@ function timings(duration,speed,audioDuration=0){
   const outputDuration=duration/speed;
   return {outputDuration,audioRate:audioDuration>0?audioDuration/outputDuration:1,audioFit:audioDuration>0?audioDuration/duration:1};
 }
+// Export bounds are measured in the source/editor timeline, before speed adjustment.
+function parseExportTime(value,fallback){
+ const v=String(value).trim();
+ if(!v)return fallback;
+ if(/^\d+$/.test(v))return Number(v);
+ // "2.30" is accepted as the familiar minutes.seconds notation.
+ const dot=v.match(/^(\d+)\.(\d{2})$/);
+ if(dot&&Number(dot[2])<60)return Number(dot[1])*60+Number(dot[2]);
+ const parts=v.split(':');
+ if(parts.length===2||parts.length===3){
+  if(!/^\d+$/.test(parts[0])||!/^\d{1,2}(?:[.,]\d+)?$/.test(parts.at(-1)))return NaN;
+  if(parts.length===3&&(!/^\d{1,2}$/.test(parts[1])||Number(parts[1])>=60))return NaN;
+  const last=Number(parts.at(-1).replace(',','.'));
+  if(last>=60)return NaN;
+  return (parts.length===3?Number(parts[0])*3600+Number(parts[1])*60:Number(parts[0])*60)+last;
+ }
+ return NaN;
+}
+function formatExportTime(value){
+ const ms=Math.max(0,Math.round(value*1000)),whole=Math.floor(ms/1000),h=Math.floor(whole/3600),m=Math.floor(whole%3600/60),sec=String(whole%60).padStart(2,'0');
+ const base=h?h+':'+String(m).padStart(2,'0')+':'+sec:m+':'+sec;
+ return base+(ms%1000?'.'+String(ms%1000).padStart(3,'0').replace(/0+$/,''):'');
+}
+function exportRange(c){
+ const enabled=$('partialExport').checked;
+ const start=enabled?parseExportTime($('exportStart').value,0):0;
+ const end=enabled?parseExportTime($('exportEnd').value,c.d):c.d;
+ if(!Number.isFinite(start)||!Number.isFinite(end))throw Error('Format waktu tidak valid. Contoh: 2:30, 2.30, atau 150 detik (ketik 150).');
+ if(start<0||end>c.d||start>=end)throw Error('Rentang harus berada di antara 0:00 dan '+formatExportTime(c.d)+', dengan waktu selesai setelah waktu mulai.');
+ return {start,end,length:end-start,outputDuration:(end-start)/c.speed,partial:start>0||end<c.d};
+}
+function updateExportRange(){
+ const enabled=$('partialExport').checked,d=Number($('duration').value),info=$('exportRangeInfo');
+ $('exportRangeFields').hidden=!enabled;
+ $('exportStart').disabled=busy||!enabled;
+ $('exportEnd').disabled=busy||!enabled;
+ $('exportEnd').placeholder=Number.isFinite(d)&&d>0?formatExportTime(d):'Akhir video';
+ info.classList.remove('invalid');
+ if(!enabled){info.textContent='Seluruh durasi video akan diunduh.';return;}
+ try{
+  if(!(Number.isFinite(d)&&d>0))throw Error('Atur durasi video terlebih dahulu.');
+  const r=exportRange({d,speed:chosenSpeed()});
+  info.textContent='Rentang: '+formatExportTime(r.start)+' – '+formatExportTime(r.end)+' | Durasi MP4: '+formatExportTime(r.outputDuration)+'. Kosongkan waktu mulai/selesai untuk menggunakan awal/akhir video.';
+ }catch(e){info.textContent=e.message;info.classList.add('invalid');}
+}
+$('partialExport').addEventListener('change',updateExportRange);
+$('exportStart').addEventListener('input',updateExportRange);
+$('exportEnd').addEventListener('input',updateExportRange);
 function updateSpeedInfo(){
   const d=Number($('duration').value)||0, sp=chosenSpeed();
+  updateExportRange();
   $('speedInfo').textContent=source&&!det?'Kecepatan 1× saja: HTML ini tidak memiliki seek().':('Durasi hasil: '+formatTime(d/sp));
   if(audioFile&&decodedAudio&&d>0){
     $('audioLane').textContent='Audio: '+audioFile.name+' · otomatis mengikuti durasi hasil '+formatTime(d/sp);
@@ -85,10 +525,20 @@ function startAudioNode(node,ctx,audio,duration,offset=0){
 let source=null,det=false,playing=false,busy=false,abort=false,downloadURL,previewStart=0,raf;
 const status=s=>$('status').textContent=s;
 function config(){const c={w:+$('width').value,h:+$('height').value,fps:+$('fps').value,d:+$('duration').value,rate:+$('bitrate').value*1e6,speed:chosenSpeed()};if(!Number.isInteger(c.w)||!Number.isInteger(c.h)||c.w%2||c.h%2||c.w<2||c.h<2||c.w>7680||c.h>7680||!Number.isFinite(c.d)||c.d<=0||!Number.isFinite(c.rate)||c.rate<=0)throw Error('Resolusi harus genap (2–7680), durasi dan bitrate positif.');return c;}
-function resize(){let c;try{c=config()}catch{return}const p=$('preview'),f=$('frame'),s=Math.min(1,($('screen').clientWidth-42)/c.w);p.style.width=c.w*s+'px';p.style.height=c.h*s+'px';f.style.width=c.w+'px';f.style.height=c.h+'px';f.style.transform=`scale(${s})`;}
+function resize(){
+ let c;try{c=config()}catch{return}
+ const p=$('preview'),f=$('frame'),stage=$('stageViewport'),pad=window.innerWidth<=700?20:28;
+ const availableWidth=Math.max(1,(stage.clientWidth||$('screen').clientWidth)-pad);
+ const availableHeight=Math.max(180,Math.min(560,Math.floor(window.innerHeight*.50)));
+ // Only scale the editor preview; the actual video resolution is unchanged.
+ const s=Math.min(1,availableWidth/c.w,availableHeight/c.h);
+ p.style.width=c.w*s+'px';p.style.height=c.h*s+'px';f.style.width=c.w+'px';f.style.height=c.h+'px';f.style.transform=`scale(${s})`;
+ $('previewMeta').textContent=c.w+' × '+c.h+' · '+c.fps+' FPS';
+ $('previewEmpty').hidden=!!source;
+}
 window.addEventListener('resize',resize);resize();
 async function load(example=false){pause();if(source?.blob)URL.revokeObjectURL(source.url);const file=!example&&$('html').files[0];if(example||file){source={html:example?EXAMPLE:await file.text(),file};}else{const u=new URL(example?'example.html':$('url').value,location.href);if(u.origin!==location.origin)throw Error('URL harus berasal dari origin yang sama.');u.searchParams.delete('render');const captureUrl=new URL(u);captureUrl.searchParams.set('render','1');source={url:u.href,captureUrl:captureUrl.href};}const f=$('frame');await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Halaman gagal dimuat')),20000);f.onload=()=>{clearTimeout(timer);resolve()};if(source.html!==undefined){f.removeAttribute('src');f.srcdoc=source.html;}else{f.removeAttribute('srcdoc');f.src=source.url;}});const w=f.contentWindow;try{await Promise.race([Promise.all([w.ready,w.document.fonts.ready]),new Promise((_,r)=>setTimeout(()=>r(Error('Aset belum siap')),20000))]);det=typeof w.seek==='function';if(Number.isFinite(w.DURATION)&&w.DURATION>0)$('duration').value=w.DURATION;if([24,30,60].includes(w.FPS))$('fps').value=w.FPS;}catch(e){throw Error('Akses halaman gagal: '+e.message)}$('mode').textContent=det?'Mode deterministik tersedia':'Mode real time saja';save();resize();await support();}
-async function support(){$('b').disabled=busy||!source||typeof VideoEncoder==='undefined';$('a').disabled=busy||!source||typeof VideoEncoder==='undefined';$('realtime').disabled=busy||!source;$('support').textContent=typeof VideoEncoder==='undefined'?'WebCodecs tidak tersedia. Gunakan Chrome/Edge desktop terbaru untuk ekspor semua frame.':'Fast Rendering memakai encoder H.264 dengan prioritas akselerasi perangkat keras. Waktu bukan batas tetap; tidak ada pengurangan FPS, resolusi atau bitrate otomatis.';$('speed').disabled=busy||!source||!det;if(source&&!det)$('speed').value='1';updateSpeedInfo();syncPlayer();}
+async function support(){$('b').disabled=busy||!source||typeof VideoEncoder==='undefined';$('a').disabled=busy||!source||typeof VideoEncoder==='undefined';$('realtime').disabled=busy||!source;$('support').textContent=typeof VideoEncoder==='undefined'?'WebCodecs tidak tersedia. Gunakan Chrome/Edge desktop terbaru untuk ekspor semua frame.':'Fast Rendering memakai encoder H.264 dengan prioritas akselerasi perangkat keras. Waktu bukan batas tetap; tidak ada pengurangan FPS, resolusi atau bitrate otomatis.';$('speed').disabled=busy||!source||!det;if(source&&!det)$('speed').value='1';$('previewEmpty').hidden=!!source;updateSpeedInfo();syncPlayer();}
 function videoConfig(c){return {codec:'avc1.420033',width:c.w,height:c.h,bitrate:c.rate,framerate:c.fps,avc:{format:'avc'},latencyMode:'quality'};}
 function nativePlayer(d){return d&&nativePlayers.get(d);}
 function nativeLabel(button){return ((button.textContent||'')+' '+(button.getAttribute('aria-label')||'')+' '+(button.getAttribute('title')||'')+' '+(button.value||'')).trim();}
@@ -158,7 +608,7 @@ function setRenderProgress(value){const p=Math.max(0,Math.min(100,value));$('pro
 function showPhase(method,p,detail){$('renderMethod').textContent=method;setRenderProgress(p);$('renderDetails').textContent=detail;status('');}
 function progress(n,total,start){const eta=Math.max(0,(performance.now()-start)/1000*(total-n)/Math.max(n,0.01));showPhase('Rendering real-time',Math.min(98,n/total*98),playerTime(n)+' / '+playerTime(total)+' · ETA '+formatETA(eta));}
 function reportFast(n,total,start,weight,turbo){const elapsed=Math.max(.001,(performance.now()-start)/1000),rate=n/elapsed;showPhase((turbo?'Fast Rendering · Dipercepat':'Fast Rendering · Kompatibilitas')+' · H.264',n/total*weight,n.toLocaleString('id-ID')+' / '+total.toLocaleString('id-ID')+' frame · '+rate.toFixed(1)+' frame/detik · ETA video '+formatETA((total-n)/rate));}
-async function result(blob){
+async function result(blob,filenameOverride){
   if(!blob?.size)throw Error('Hasil rekaman kosong. Silakan ulangi.');
   // Bail rather than labeling a different video format as MP4.
   if(!blob.type.toLowerCase().startsWith('video/mp4'))throw Error('Browser tidak menghasilkan MP4.');
@@ -168,7 +618,7 @@ async function result(blob){
   downloadURL=URL.createObjectURL(blob);
   const a=$('download');
   a.href=downloadURL;
-  a.download=($('filename').value.trim()||'animation').replace(/[\\/:*?"<>|]/g,'_').replace(/[.](mp4|webm)$/i,'')+'.mp4';
+  a.download=(filenameOverride||$('filename').value.trim()||'animation').replace(/[\\/:*?"<>|]/g,'_').replace(/[.](mp4|webm)$/i,'')+'.mp4';
   a.textContent='Unduh ulang MP4';a.hidden=false;
   showPhase('MP4 siap diunduh',100,'File '+(blob.size/1048576).toFixed(1)+' MB · menyerahkan unduhan ke browser…');
   // Browser honors download attribute and uses its configured downloads location.
@@ -177,15 +627,19 @@ async function result(blob){
   auto.click();setTimeout(()=>auto.remove(),1500);
   status('Selesai. Unduhan MP4 dimulai otomatis ke folder unduhan browser. Jika belum masuk, klik Unduh ulang MP4.');
 }
-async function run(fn){
-  if(busy)return;busy=true;abort=false;pause();mediaAssetCache.clear();embeddedAudioCache.clear();$('renderProgress').classList.add('is-floating');$('closeRender').hidden=true;showPhase('Menyiapkan ekspor',0,'Mempersiapkan encoder…');$('download').hidden=true;$('cancelConfirm').hidden=true;$('cancel').disabled=false;
-  const locked=['a','b','realtime','load','example','play','pause',...ids,'html','audio','url','undo','redo','font','size','color','bold','align','opacity','front','duplicate','delete','effect','exit','appear','exportProject','importProject','addText','addImage','addShape','addIcon','addAudio','sceneDuration','split','sceneCopy','sceneLeft','sceneDelete','playhead'];
+async function run(fn,filenameOverride){
+  if(busy)return;busy=true;abort=false;pauseRequested=false;activeRecovery=null;$('checkpointState').hidden=true;$('pauseExport').hidden=true;$('pauseExport').disabled=false;$('resumeExport').disabled=true;$('discardExport').disabled=true;pause();mediaAssetCache.clear();embeddedAudioCache.clear();$('renderProgress').classList.add('is-floating');$('closeRender').hidden=true;showPhase('Menyiapkan ekspor',0,'Mempersiapkan encoder…');$('download').hidden=true;$('cancelConfirm').hidden=true;$('cancel').disabled=false;
+  const locked=['a','b','realtime','load','example','play','pause',...ids,'html','audio','url','undo','redo','font','size','color','bold','align','opacity','front','duplicate','delete','effect','exit','appear','exportProject','importProject','addText','addImage','addShape','addIcon','addAudio','sceneDuration','split','sceneCopy','sceneLeft','sceneDelete','playhead','partialExport','exportStart','exportEnd'];
   for(const id of locked)$(id).disabled=true;
-  try{const blob=await fn();if(!abort&&blob)await result(blob);}
-  catch(e){$('renderMethod').textContent=abort?'Ekspor dibatalkan':'Ekspor belum selesai';status(e.message||String(e));}
-  finally{busy=false;$('cancelConfirm').hidden=true;$('cancel').disabled=true;$('closeRender').hidden=false;for(const id of locked)$(id).disabled=false;support();}
+  try{const blob=await fn();if(!abort&&blob)await result(blob,filenameOverride);}
+  catch(e){
+   $('renderMethod').textContent=e.pausedExport?'Ekspor dijeda':abort?'Ekspor dihentikan':'Ekspor belum selesai';
+   status((e.message||String(e))+(activeRecovery?' Checkpoint tersimpan. Klik Lanjutkan ekspor tersimpan untuk meneruskan.':''));
+  }
+  finally{busy=false;pauseRequested=false;activeRecovery=null;$('pauseExport').hidden=true;$('cancelConfirm').hidden=true;$('cancel').disabled=true;$('closeRender').hidden=false;for(const id of locked)$(id).disabled=false;support();await refreshRecoveryPanel();}
 }
 
+$('pauseExport').onclick=()=>{if(!busy||!activeRecovery||abort||pauseRequested)return;pauseRequested=true;$('pauseExport').disabled=true;$('checkpointState').textContent='Menjeda dan menyimpan batch terakhir… '+checkpointText(activeRecovery.state,activeRecovery.job);};
 $('cancel').onclick=()=>{if(!busy||abort)return;$('cancelConfirm').hidden=false;$('cancel').disabled=true;$('continueRender').focus({preventScroll:true});};
 $('continueRender').onclick=()=>{if(!busy||abort)return;$('cancelConfirm').hidden=true;$('cancel').disabled=false;};
 $('confirmCancel').onclick=()=>{if(!busy||abort||$('cancelConfirm').hidden)return;$('cancelConfirm').hidden=true;abort=true;status('Membatalkan…')};$('closeRender').onclick=()=>{$('renderProgress').classList.remove('is-floating');$('closeRender').hidden=true;};
@@ -259,18 +713,22 @@ function inlineSnapshotURL(value,d){
 function collectEmbeddedMedia(d){const list=[];walkRenderTree(d,(e)=>{if(e.localName==='audio'||e.localName==='video')list.push(e);});return list;}
 function mediaSource(e){return e.currentSrc||e.getAttribute('src')||e.querySelector('source[src]')?.getAttribute('src')||'';}
 function hasEmbeddedAudio(d){try{return !!d&&collectEmbeddedMedia(d).some(e=>mediaSource(e)&&!e.muted&&e.volume!==0);}catch{return false;}}
-async function resolveExportAudio(d){
+async function resolveExportAudio(d,onEmbeddedBlob){
  const chosen=await selectedAudio();if(chosen)return chosen;
  // Prioritize the explicitly supplied audio file, otherwise use the source's primary unmuted track.
  const list=collectEmbeddedMedia(d).filter(e=>mediaSource(e)&&!e.muted&&e.volume!==0).sort((a,b)=>Number(a.localName!=='audio')-Number(b.localName!=='audio'));
  for(const e of list){
   const url=absAsset(mediaSource(e),e.ownerDocument);
   try{
+   let blob=null;
    if(!embeddedAudioCache.has(url)){
-    const blob=await fetchAssetBlob(url);
+    blob=await fetchAssetBlob(url);
     embeddedAudioCache.set(url,await getPreviewContext().decodeAudioData(await blob.arrayBuffer()));
    }
-   if(embeddedAudioCache.get(url))return embeddedAudioCache.get(url);
+   if(embeddedAudioCache.get(url)){
+    if(onEmbeddedBlob){if(!blob)blob=await fetchAssetBlob(url);onEmbeddedBlob(blob);}
+    return embeddedAudioCache.get(url);
+   }
   }catch(err){
    // Silent video files can lack audio. An unreadable actual audio element must not be silently omitted.
    if(e.localName==='audio')throw directError('Audio bawaan '+elementName(e)+' tidak dapat dibaca. Unggah file audio tersebut di kolom Audio agar dapat digabung ke MP4.');
@@ -558,7 +1016,7 @@ async function renderAllFrames(total,depth,capture,decode,consume,check){
 }
 async function recordDirect(fastReason=''){
   if(!source)throw Error('Muat HTML terlebih dahulu.');
-  const c=config(),dur=timings(c.d,c.speed).outputDuration;
+  const c=config(),clip=exportRange(c),dur=clip.outputDuration;
   let f,ctx,audioReady,node,stream,rec;
   try{
     if(audioFile||hasEmbeddedAudio($('frame').contentDocument)){ctx=getPreviewContext();audioReady=ctx.resume();audioReady.catch(()=>{});}
@@ -581,10 +1039,15 @@ async function recordDirect(fastReason=''){
     await prepareRenderDocument(d);await initRenderVideo(d,false);
     for(const e of collectEmbeddedMedia(d))e.muted=true;
     const deterministic=typeof f.contentWindow.seek==='function';
-    if(!deterministic){nativeAction(d,false);nativeSeek(d,0,c.d);d.getAnimations().forEach(a=>{try{a.pause();a.currentTime=0}catch{}});}
+    if(!deterministic){
+     nativeAction(d,false);
+     const canSeek=nativeSeek(d,clip.start,nativeDuration(d)||c.d);
+     if(clip.start>0&&!canSeek)throw Error('HTML ini tidak memiliki seek() atau slider waktu. Mode real-time tidak dapat mulai di tengah dengan akurat; gunakan HTML dengan kontrol waktu atau pilih mulai 0:00.');
+     d.getAnimations().forEach(a=>{try{a.pause();a.currentTime=clip.start*1000}catch{}});
+    }
     const canvas=document.createElement('canvas');canvas.width=c.w;canvas.height=c.h;
     const g=canvas.getContext('2d',{alpha:false});if(!g||!canvas.captureStream)throw directError('Canvas captureStream tidak tersedia.');
-    await paintDirectFrame(f,g,c,0);
+    await paintDirectFrame(f,g,c,clip.start,!deterministic&&clip.start>0);
     try{g.getImageData(0,0,1,1);}catch{throw directError('Kanvas tidak dapat diekspor karena pembatasan aset browser.');}
     if(abort)throw Error('Rekaman dibatalkan.');
     stream=canvas.captureStream(c.fps);
@@ -597,13 +1060,13 @@ async function recordDirect(fastReason=''){
     rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
     const done=new Promise(r=>{rec.onstop=r;rec.onerror=e=>{recordingError=e.error||Error('Perekaman gagal.');r();}});
     const start=performance.now();rec.start(250);if(!deterministic){nativeAction(d,true);d.getAnimations().forEach(a=>{try{a.play()}catch{}});}
-    const audioStart=audio?startAudioNode(node,ctx,audio,c.d):null;
+    const audioStart=audio?startAudioNode(node,ctx,audio,c.d,clip.start):null;
     const elapsed=()=>audioStart!==null?ctx.currentTime-audioStart:(performance.now()-start)/1000;
     let frameIndex=0;
     while(!abort&&!recordingError&&elapsed()<dur){
       const now=Math.max(0,elapsed()),i=Math.floor(now*c.fps);
       if(i>frameIndex){
-        await paintDirectFrame(f,g,c,Math.min(c.d,now*c.speed));frameIndex=i;
+        await paintDirectFrame(f,g,c,Math.min(clip.end,clip.start+now*c.speed));frameIndex=i;
         progress(Math.min(elapsed(),dur),dur,start);
       }
       await new Promise(r=>setTimeout(r,Math.max(1,Math.min(10,1000/c.fps))));
@@ -636,22 +1099,23 @@ function runs(values){const r=[];for(const value of values){const prev=r[r.lengt
 function table32(type,values,version=0){return full(type,version,0,U32(values.length),concatArray(values.map(x=>U32(x))));}
 function runBox(type,values,version=0){const r=runs(values);return full(type,version,0,U32(r.length),concatArray(r.map(x=>bytes(U32(x[0]),U32(x[1])))));}
 function descriptor(tag,...p){const content=bytes(...p);let n=content.length,a=[n&127];while((n>>>=7)>0)a.unshift((n&127)|128);return bytes(U8(tag),Uint8Array.from(a),content);}
-function sampleEntry(t){
+function sampleEntry(t,description=t.description){
  if(t.kind==='video'){
-  return box('avc1',zeros(6),U16(1),zeros(16),U16(t.width),U16(t.height),U32(0x480000),U32(0x480000),U32(0),U16(1),zeros(32),U16(24),U16(0xffff),box('avcC',t.description));
+  return box('avc1',zeros(6),U16(1),zeros(16),U16(t.width),U16(t.height),U32(0x480000),U32(0x480000),U32(0),U16(1),zeros(32),U16(24),U16(0xffff),box('avcC',description));
  }
  const asc=t.description||Uint8Array.from([0x11,0x90]); // AAC-LC 48 kHz stereo fallback
  const es=descriptor(3,U16(t.id),U8(0),descriptor(4,U8(0x40),U8(0x15),zeros(3),U32(t.bitrate),U32(t.bitrate),descriptor(5,asc)),descriptor(6,U8(2)));
  return box('mp4a',zeros(6),U16(1),zeros(8),U16(t.channels),U16(16),U16(0),U16(0),U32(t.timescale*65536),full('esds',0,0,es));
 }
 function sampleTable(t){
- const sc=[];for(let i=0;i<t.chunks.length;i++){let count=t.chunks[i].samples.length;if(!sc.length||sc[sc.length-1][1]!==count)sc.push([i+1,count,1]);}
+ const sc=[];for(let i=0;i<t.chunks.length;i++){const count=t.chunks[i].samples.length,desc=t.chunks[i].samples[0].descriptionIndex||1;const prev=sc[sc.length-1];if(!prev||prev[1]!==count||prev[2]!==desc)sc.push([i+1,count,desc]);}
+ const descriptions=t.kind==='video'&&t.descriptions?.length?t.descriptions.map(d=>sampleEntry(t,d)):[sampleEntry(t)];
  const sizes=t.samples.map(x=>x.data.byteLength),durations=t.samples.map(x=>x.duration);
  const durationsRun=runBox('stts',durations);
  let decode=0;const offsets=t.samples.map(x=>{const offset=Math.round(x.pts-decode);decode+=x.duration;return offset});
  const ctts=t.kind==='video'&&offsets.some(x=>x!==0)?runBox('ctts',offsets,1):zeros(0);
  const sync=t.kind==='video'?table32('stss',t.samples.map((x,i)=>x.key?i+1:0).filter(Boolean)):zeros(0);
- return box('stbl',full('stsd',0,0,U32(1),sampleEntry(t)),durationsRun,ctts,sync,full('stsc',0,0,U32(sc.length),concatArray(sc.map(r=>bytes(...r.map(U32))))),full('stsz',0,0,U32(0),U32(sizes.length),concatArray(sizes.map(U32))),full('co64',0,0,U32(t.chunks.length),concatArray(t.chunks.map(ch=>U64(ch.offset||0)))));
+ return box('stbl',full('stsd',0,0,U32(descriptions.length),concatArray(descriptions)),durationsRun,ctts,sync,full('stsc',0,0,U32(sc.length),concatArray(sc.map(r=>bytes(...r.map(U32))))),full('stsz',0,0,U32(0),U32(sizes.length),concatArray(sizes.map(U32))),full('co64',0,0,U32(t.chunks.length),concatArray(t.chunks.map(ch=>U64(ch.offset||0)))));
 }
 function makeTrack(t,movieDuration){
  const video=t.kind==='video',mediaDuration=t.samples.reduce((n,x)=>n+x.duration,0);
@@ -675,7 +1139,8 @@ function packMP4(tracks,duration){
   t.chunks=[];let i=0,time=0;
   while(i<t.samples.length){
    const start=time,samples=[];let count=0;
-   while(i<t.samples.length&&(count===0||time-start<t.timescale*2)){
+   const descriptionIndex=t.samples[i].descriptionIndex||1;
+   while(i<t.samples.length&&(count===0||(time-start<t.timescale*2&&(t.samples[i].descriptionIndex||1)===descriptionIndex))){
     const sample=t.samples[i++];samples.push(sample);time+=sample.duration;count++;dataTotal+=BigInt(sample.data.byteLength);
    }
    const chunk={samples,time:start/t.timescale,offset:0n};t.chunks.push(chunk);groups.push(chunk);
@@ -726,7 +1191,175 @@ async function waitEncoderQueue(enc,limit,check){
  while(enc.encodeQueueSize>limit){check();if(enc.state!=='configured')throw Error('Encoder tidak aktif.');if(performance.now()-start>60000)throw Error('Encoder tidak merespons. Coba mode kompatibilitas.');await new Promise(r=>setTimeout(r,4));}
  check();
 }
-async function encodeOfflineAudio(audio,cfg,dur,report){
+// Durable recovery for Fast Rendering. Every committed batch stores real encoded
+// bytes and the matching frame cursor in one strict IndexedDB transaction.
+const RECOVERY_DB='html-mp4-studio-recovery-v1';
+let recoveryDBPromise=null,activeRecovery=null,pauseRequested=false,recoveryRefreshSerial=0;
+function recoveryError(message){const e=Error(message);e.recoveryError=true;return e;}
+function pausedExport(message='Ekspor dijeda. Progres yang sudah tersimpan dapat dilanjutkan.'){const e=Error(message);e.pausedExport=true;return e;}
+function openRecoveryDB(){
+ if(recoveryDBPromise)return recoveryDBPromise;
+ recoveryDBPromise=new Promise((resolve,reject)=>{
+  if(!window.indexedDB){reject(recoveryError('IndexedDB tidak tersedia.'));return;}
+  let req;try{req=indexedDB.open(RECOVERY_DB,1);}catch(e){reject(e);return;}
+  req.onupgradeneeded=()=>{for(const name of ['meta','video','audio'])if(!req.result.objectStoreNames.contains(name))req.result.createObjectStore(name);};
+  req.onsuccess=()=>{const db=req.result;db.onversionchange=()=>{db.close();recoveryDBPromise=null;};resolve(db);};
+  req.onerror=()=>reject(req.error||recoveryError('Penyimpanan browser tidak dapat dibuka.'));
+  req.onblocked=()=>reject(recoveryError('Penyimpanan sedang dipakai tab lain. Tutup tab lain dan coba lagi.'));
+ });
+ recoveryDBPromise.catch(()=>{recoveryDBPromise=null;});return recoveryDBPromise;
+}
+function idbRequest(req){return new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+async function recoveryTx(stores,mode,fn){
+ const db=await openRecoveryDB();let tx;
+ try{tx=db.transaction(stores,mode,mode==='readwrite'?{durability:'strict'}:undefined);}catch{tx=db.transaction(stores,mode);}
+ const done=new Promise((resolve,reject)=>{tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error||recoveryError('Penyimpanan checkpoint dibatalkan.'));tx.onerror=()=>reject(tx.error||recoveryError('Penyimpanan checkpoint gagal.'));});
+ try{const result=await fn(tx);await done;return result;}
+ catch(e){try{tx.abort();}catch{}await done.catch(()=>{});throw e;}
+}
+function readRecovery(){return recoveryTx(['meta'],'readonly',async tx=>{
+ const store=tx.objectStore('meta'),[job,state]=await Promise.all([idbRequest(store.get('job')),idbRequest(store.get('state'))]);
+ return job&&state&&job.id===state.id?{job,state}:null;
+});}
+function assertRecoveryState(state,job,done){
+ if(!state||state.id!==job.id||(done!==undefined&&state.done!==done))throw recoveryError('Checkpoint telah berubah di tab lain. Tutup tab lain dan buka kembali proyek yang tersimpan.');
+}
+function newRecoveryJob(c,clip,vc,turbo,total){
+ return {id:globalThis.crypto?.randomUUID?.()||Date.now()+'-'+Math.random(),schema:1,created:Date.now(),c,clip,vc,turbo,total,det,
+  source:source.html!==undefined?{html:source.html}:{url:source.url,captureUrl:source.captureUrl},
+  project:JSON.parse(snapshot()),settings:Object.fromEntries(ids.map(id=>[id,$(id).value])),
+  range:{enabled:$('partialExport').checked,start:$('exportStart').value,end:$('exportEnd').value},
+  audioFile:audioFile||null,filename:$('filename').value.trim()||'animation'};
+}
+async function beginRecovery(job,expectedId){
+ const state={id:job.id,done:0,bytes:0,audioKnown:false,hasAudio:false,audioDone:false,ready:false,updated:Date.now()};
+ await recoveryTx(['meta','video','audio'],'readwrite',async tx=>{
+  const m=tx.objectStore('meta'),old=await idbRequest(m.get('state'));
+  if((old?.id||null)!==expectedId)throw recoveryError('Checkpoint berubah. Muat ulang halaman sebelum memulai ekspor baru.');
+  tx.objectStore('video').clear();tx.objectStore('audio').clear();m.put(job,'job');m.put(state,'state');
+ });
+ return state;
+}
+async function commitVideoBatch(job,first,samples){
+ if(!samples.length||!samples[0].key||samples.some(s=>!s.description?.length||!s.data?.byteLength))throw recoveryError('Batch H.264 tidak lengkap. Frame sebelumnya tetap aman.');
+ const end=first+samples.length,addedBytes=samples.reduce((n,s)=>n+s.data.byteLength,0);
+ return recoveryTx(['meta','video'],'readwrite',async tx=>{
+  const m=tx.objectStore('meta'),state=await idbRequest(m.get('state'));assertRecoveryState(state,job,first);
+  if(end>job.total)throw recoveryError('Jumlah frame checkpoint tidak sesuai.');
+  tx.objectStore('video').put({id:job.id,first,samples},first);
+  const next={...state,done:end,bytes:state.bytes+addedBytes,updated:Date.now()};m.put(next,'state');return next;
+ });
+}
+async function saveRecoveryAudioPlan(job,hasAudio,ac,embeddedBlob){
+ return recoveryTx(['meta','audio'],'readwrite',async tx=>{
+  const m=tx.objectStore('meta'),state=await idbRequest(m.get('state'));assertRecoveryState(state,job);
+  if(embeddedBlob)tx.objectStore('audio').put(embeddedBlob,'input');
+  const next={...state,audioKnown:true,hasAudio,ac,updated:Date.now()};m.put(next,'state');return next;
+ });
+}
+async function readRecoveryAudio(job,key){
+ return recoveryTx(['meta','audio'],'readonly',async tx=>{
+  const state=await idbRequest(tx.objectStore('meta').get('state'));assertRecoveryState(state,job);
+  return idbRequest(tx.objectStore('audio').get(key));
+ });
+}
+async function saveRecoveryAudioTrack(job,track){
+ return recoveryTx(['meta','audio'],'readwrite',async tx=>{
+  const m=tx.objectStore('meta'),state=await idbRequest(m.get('state'));assertRecoveryState(state,job);
+  tx.objectStore('audio').put(track,'track');const next={...state,audioDone:true,updated:Date.now()};m.put(next,'state');return next;
+ });
+}
+async function markRecoveryReady(job){
+ return recoveryTx(['meta'],'readwrite',async tx=>{
+  const m=tx.objectStore('meta'),state=await idbRequest(m.get('state'));assertRecoveryState(state,job,job.total);
+  if(!state.audioKnown||(state.hasAudio&&!state.audioDone))throw recoveryError('Audio checkpoint belum lengkap.');
+  const next={...state,ready:true,updated:Date.now()};m.put(next,'state');return next;
+ });
+}
+async function deleteRecovery(id){
+ await recoveryTx(['meta','video','audio'],'readwrite',async tx=>{
+  const m=tx.objectStore('meta'),state=await idbRequest(m.get('state'));
+  if(!state||state.id!==id)throw recoveryError('Checkpoint berubah. Muat ulang panel.');
+  m.clear();tx.objectStore('video').clear();tx.objectStore('audio').clear();
+ });
+}
+function videoTrackFromBatches(job,batches){
+ const {c,clip,total}=job,scale=90000,dur=clip.outputDuration;
+ const track={kind:'video',id:1,timescale:scale,width:c.w,height:c.h,samples:[],descriptions:[],description:null};
+ const entries=new Map();let next=0;
+ for(const batch of batches){
+  if(batch.id!==job.id||batch.first!==next||!batch.samples?.length||!batch.samples[0].key)throw recoveryError('Urutan checkpoint video tidak utuh.');
+  for(const original of batch.samples){
+   if(!original.description?.length||!original.data?.byteLength)throw recoveryError('Data checkpoint video tidak lengkap.');
+   const descKey=Array.from(original.description).join(',');
+   let index=entries.get(descKey);if(!index){track.descriptions.push(original.description);index=track.descriptions.length;entries.set(descKey,index);}
+   const i=next++,t0=Math.round(i*scale/c.fps),t1=Math.round(Math.min(dur,(i+1)/c.fps)*scale);
+   const previous=track.samples.at(-1);if(previous&&previous.descriptionIndex!==index&&!original.key)throw recoveryError('Konfigurasi H.264 berubah di luar keyframe. Checkpoint tetap tersimpan.');
+   const {description,...sample}=original;sample.descriptionIndex=index;sample.duration=Math.max(1,t1-t0);track.samples.push(sample);
+  }
+ }
+ if(next!==total||!track.descriptions.length)throw recoveryError('Jumlah frame checkpoint belum lengkap.');
+ track.description=track.descriptions[0];return track;
+}
+async function readRecoveryVideo(job){
+ const batches=await recoveryTx(['meta','video'],'readonly',async tx=>{
+  const state=await idbRequest(tx.objectStore('meta').get('state'));assertRecoveryState(state,job,job.total);
+  return idbRequest(tx.objectStore('video').getAll());
+ });
+ return videoTrackFromBatches(job,batches);
+}
+function checkpointText(state,job){
+ if(state.ready)return '100% · MP4 selesai, siap diunduh ulang.';
+ const percent=state.done/job.total*(state.hasAudio?90:98)+(state.audioDone?8:0);
+ return percent.toFixed(1)+'% aman · '+state.done.toLocaleString('id-ID')+' / '+job.total.toLocaleString('id-ID')+' frame tersimpan'+(state.audioDone?' · audio selesai':'');
+}
+function showRecoveryCheckpoint(state,job){
+ if(activeRecovery?.job.id!==job.id)return;
+ activeRecovery.state=state;
+ $('checkpointState').textContent=checkpointText(state,job)+' · '+(state.bytes/1048576).toFixed(1)+' MB video';
+}
+async function refreshRecoveryPanel(){
+ const serial=++recoveryRefreshSerial;
+ try{
+  const saved=await readRecovery();if(serial!==recoveryRefreshSerial)return;
+  $('recoverPanel').hidden=!saved;
+  $('recoveryNote').textContent='Fast Rendering menyimpan checkpoint otomatis di perangkat ini. Buka kembali file ini dengan browser dan profil yang sama (jangan hapus data situs). Mode real-time tidak mendukung pemulihan antar sesi.';
+  if(saved){
+   $('recoverTitle').textContent=saved.state.ready?'Ekspor tersimpan · siap diunduh ulang':'Ekspor sebelumnya tersimpan';
+   $('recoverInfo').textContent=saved.job.filename+' · '+checkpointText(saved.state,saved.job);
+   $('resumeExport').textContent=saved.state.ready?'Unduh ulang MP4 tersimpan':'Lanjutkan ekspor tersimpan';
+   $('resumeExport').disabled=busy;$('discardExport').disabled=busy;
+  }
+ }catch(e){
+  if(serial!==recoveryRefreshSerial)return;
+  $('recoverPanel').hidden=true;$('recoveryNote').textContent='Penyimpanan pemulihan tidak tersedia di browser ini. Ekspor dapat berjalan tanpa checkpoint setelah dikonfirmasi.';
+ }
+}
+async function restoreRecoveryProject(job){
+ // Only unfinished video needs the editor state and a fresh source document.
+ pause();source={...job.source};det=job.det;
+ ({edits,added,scenes}=structuredClone(job.project));history=[];future=[];sceneIndex=0;selected=null;
+ for(const id of ids)if(job.settings[id]!==undefined)$(id).value=job.settings[id];
+ $('partialExport').checked=job.range.enabled;$('exportStart').value=job.range.start;$('exportEnd').value=job.range.end;
+ audioRevision++;audioFile=job.audioFile||null;decodedAudio=null;audioTask=null;
+ $('html').value='';$('audio').value='';$('url').value=job.source.url||'';
+ if(audioFile){audioTask=decodeSelectedAudio(audioFile);audioTask.then(b=>{if(audioFile===job.audioFile){decodedAudio=b;updateSpeedInfo();}}).catch(()=>{});}
+ $('audioLane').textContent=audioFile?'Audio: '+(audioFile.name||'audio tersimpan'):'Audio: belum dipilih';
+ await new Promise((resolve,reject)=>{
+  const t=setTimeout(()=>reject(recoveryError('HTML tersimpan tidak dapat dibuka. Periksa akses sumber.')),20000);
+  frame.onload=()=>{clearTimeout(t);resolve();};
+  if(source.html!==undefined){frame.removeAttribute('src');frame.srcdoc=source.html;}else{frame.removeAttribute('srcdoc');frame.src=source.url;}
+ });
+ if(!frame.contentDocument?.body)throw recoveryError('HTML tersimpan tidak dapat diakses.');
+ bindFrame();$('playhead').value=0;drawScenes();
+ // Keep the actual saved export settings, even if a manually edited duration
+ // differs from the scene total.
+ for(const id of ids)if(job.settings[id]!==undefined)$(id).value=job.settings[id];
+ $('playhead').max=job.c.d;$('mode').textContent=det?'Mode deterministik tersedia':'Mode real time saja';
+ resize();updateSpeedInfo();syncPlayer();persist();save();
+}
+
+async function encodeOfflineAudio(audio,cfg,dur,report,clip,sourceDuration){
  if(!audio)return null;
  const track={kind:'audio',id:2,timescale:cfg.sampleRate,channels:cfg.numberOfChannels,bitrate:cfg.bitrate,samples:[],description:null,trimStart:0};
  let error,enc;
@@ -740,12 +1373,17 @@ async function encodeOfflineAudio(audio,cfg,dur,report){
    track.samples.push({data:copyChunk(chunk),pts:ts,duration,key:true});
  },error:e=>error=e});
  try{
-   enc.configure(cfg);const step=audio.length/targetLength;
+   enc.configure(cfg);
+   // Crop the original fitted audio, rather than compressing the entire file into the clip.
+   const firstSample=clip?audio.length*clip.start/sourceDuration:0;
+   const sampleLength=clip?audio.length*clip.length/sourceDuration:audio.length;
+   const step=sampleLength/targetLength;
    for(let pos=0;pos<targetLength;pos+=block){
     if(abort)throw Error('Ekspor dibatalkan.');
+    if(pauseRequested&&activeRecovery)throw pausedExport('Ekspor dijeda. Video tersimpan; audio yang belum selesai akan dilanjutkan dari awal tahap audio.');
     if(error)throw error;
     const count=Math.min(block,targetLength-pos),pcm=new Float32Array(block*2);
-    for(let i=0;i<count;i++){const x=(pos+i)*step,j=Math.min(a.length-1,Math.floor(x)),k=Math.min(a.length-1,j+1),f=x-j;pcm[i]=a[j]+(a[k]-a[j])*f;pcm[block+i]=b[j]+(b[k]-b[j])*f;}
+    for(let i=0;i<count;i++){const x=Math.min(a.length-1,firstSample+(pos+i)*step),j=Math.min(a.length-1,Math.floor(x)),k=Math.min(a.length-1,j+1),f=x-j;pcm[i]=a[j]+(a[k]-a[j])*f;pcm[block+i]=b[j]+(b[k]-b[j])*f;}
     const data=new AudioData({format:'f32-planar',sampleRate:cfg.sampleRate,numberOfFrames:block,numberOfChannels:2,timestamp:Math.round(pos*1e6/cfg.sampleRate),data:pcm});
     try{enc.encode(data);}finally{data.close();}
     if(enc.encodeQueueSize>24)await waitEncoderQueue(enc,24,()=>{if(abort)throw Error('Ekspor dibatalkan.');if(error)throw error;});
@@ -757,71 +1395,137 @@ async function encodeOfflineAudio(audio,cfg,dur,report){
    report(targetLength,targetLength);return track;
  }finally{if(enc.state!=='closed')enc.close();}
 }
-async function recordFast(turbo=true){
- if(!source)throw Error('Muat HTML terlebih dahulu.');
- const c=config(),dur=timings(c.d,c.speed).outputDuration;
- if(!det&&!hasPreciseNativeRange($('frame').contentDocument,c.fps))throw fastUnavailable('HTML tidak memiliki seek() atau slider dengan presisi frame.');
- const vc=await getVideoConfig(c);
+async function recordFast(turbo=true,recovered=null){
+ if(!recovered&&!source)throw Error('Muat HTML terlebih dahulu.');
+ if(recovered&&recovered.job.schema!==1)throw recoveryError('Versi checkpoint tidak dikenal.');
+ const c=recovered?.job.c||config(),clip=recovered?.job.clip||exportRange(c),dur=clip.outputDuration;
+ if(!recovered&&!det&&!hasPreciseNativeRange($('frame').contentDocument,c.fps))throw fastUnavailable('HTML tidak memiliki seek() atau slider dengan presisi frame.');
+ const total=recovered?.job.total||Math.max(1,Math.ceil(dur*c.fps-1e-7)),scale=90000;
+ const job=recovered?.job||newRecoveryJob(c,clip,await getVideoConfig(c),turbo,total);
+ let state=recovered?.state||null,durable=!!recovered,storageFailure=null;
  if(abort)throw Error('Ekspor dibatalkan.');
- const total=Math.max(1,Math.ceil(dur*c.fps-1e-7)),scale=90000;
- const track={kind:'video',id:1,timescale:scale,width:c.w,height:c.h,samples:[],description:null};
- let f,encoder,error=null;
- try{
-  turboSnapshotStyles=turbo;snapshotStyleCache.clear();
-  showPhase('Menyiapkan Fast Rendering',0,'Memuat HTML dan encoder…');
-  f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin');f.setAttribute('aria-hidden','true');
-  f.style.cssText='position:fixed;left:-'+(c.w+100)+'px;top:0;width:'+c.w+'px;height:'+c.h+'px;transform:none;border:0;pointer-events:none';
-  const loaded=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Animasi gagal dimuat.')),20000);f.onload=()=>{clearTimeout(timer);resolve();};});
-  if(source.html!==undefined)f.srcdoc=source.html;else f.src=source.captureUrl||source.url;document.body.appendChild(f);await loaded;
-  const d=f.contentDocument;if(!d?.body)throw Error('Halaman render tidak dapat diakses.');
-  await f.contentWindow.ready;await d.fonts.ready;watchProgress(d,true);
-  const audio=await resolveExportAudio(d),ac=await getAudioConfig(audio);
-  showPhase('Menyiapkan aset media',0,'Memuat gambar, video, audio, dan HTML tertanam…');
-  await prepareRenderDocument(d);await initRenderVideo(d,true);
-  for(const e of collectEmbeddedMedia(d))e.muted=true;
-  const useNative=typeof f.contentWindow.seek!=='function';
-  if(useNative){
-   if(!hasPreciseNativeRange(d,c.fps))throw fastUnavailable('Slider sumber tidak dapat mengatur waktu per frame.');
-   nativeAction(d,false);d.getAnimations().forEach(a=>{try{a.pause()}catch{}});
+ if(!recovered){
+  try{
+   const prior=await readRecovery();
+   if(prior&&!confirm('Ada ekspor tersimpan ("'+prior.job.filename+'"). Ekspor baru akan menggantikan checkpoint lama. Lanjutkan?'))throw pausedExport('Ekspor baru tidak dimulai. Checkpoint lama tetap tersimpan.');
+   state=await beginRecovery(job,prior?.job.id||null);durable=true;
+   // Ask the browser to protect the storage from automatic eviction when supported.
+   try{navigator.storage?.persist?.().catch(()=>{});}catch{}
+  }catch(e){
+   if(e.pausedExport)throw e;storageFailure=e;
+   if(!confirm('Checkpoint tidak dapat disimpan ('+(e.message||e)+'). Lanjutkan Fast Rendering tanpa pemulihan otomatis?'))throw pausedExport('Ekspor dihentikan. Penyimpanan checkpoint belum tersedia.');
   }
-  const canvas=document.createElement('canvas');canvas.width=c.w;canvas.height=c.h;
-  const g=canvas.getContext('2d',{alpha:false});if(!g)throw Error('Canvas tidak tersedia.');
-  encoder=new VideoEncoder({output:(chunk,meta)=>{
-   if(meta?.decoderConfig?.description)track.description=copyDescription(meta.decoderConfig.description);
-   const pts=Math.round(chunk.timestamp*scale/1e6);
-   track.samples.push({data:copyChunk(chunk),key:chunk.type==='key',pts,duration:0});
-  },error:e=>error=e});
-  try{encoder.configure(vc);}catch(e){throw fastUnavailable('Encoder H.264 gagal dikonfigurasi: '+e.message);}
-  const start=performance.now(),videoWeight=audio?90:98;let nextUI=start;
-  const check=()=>{if(abort)throw Error('Ekspor dibatalkan.');if(error)throw error;};
-  const capture=async n=>snapshotFrameXML(f,c,Math.min(c.d,n/c.fps*c.speed),useNative,true);
-  const consume=async(n,xml,image)=>{
-   check();
-   drawSnapshot(g,c,xml,image);
-   if(n===0)try{g.getImageData(0,0,1,1);}catch{throw directError('Kanvas tidak dapat diekspor karena keamanan aset.');}
-   const sec=n/c.fps;
-   const ts=Math.round(sec*1e6),duration=Math.max(1,Math.round(Math.min(dur,(n+1)/c.fps)*1e6)-ts);
-   const frame=new VideoFrame(canvas,{timestamp:ts,duration});
-   try{encoder.encode(frame,{keyFrame:n%Math.max(1,Math.round(c.fps*2))===0});}finally{frame.close();}
-   if(encoder.encodeQueueSize>12){if(turbo)await waitEncoderQueue(encoder,12,check);else await encoder.flush();check();}
-   if(n===0||performance.now()>=nextUI||n===total-1){reportFast(n+1,total,start,videoWeight,turbo);nextUI=performance.now()+150;await yieldUI();}
-  };
-  // A single source iframe keeps deterministic state intact.
-  // 3 decoded SVG frames maximum; every frame still receives its original timestamp.
-  await renderAllFrames(total,turbo?3:1,capture,decodeSnapshotImage,consume,check);
-  await encoder.flush();if(error)throw error;if(abort)throw Error('Ekspor dibatalkan.');
-  if(track.samples.length!==total||!track.description)throw Error('Encoder tidak menghasilkan seluruh frame H.264 yang diperlukan.');
-  for(let i=0;i<track.samples.length;i++){const t0=Math.round(i*scale/c.fps),t1=Math.round(Math.min(dur,(i+1)/c.fps)*scale);track.samples[i].duration=Math.max(1,t1-t0);}
-  f.remove();f=null;
-  const tracks=[track];
-  if(audio){
-   const aStart=performance.now();
-   const a=await encodeOfflineAudio(audio,ac,dur,(n,total)=>{setRenderProgress(90+8*n/total);showPhase('Encoding audio AAC',90+8*n/total,'Audio '+Math.round(n/total*100)+'% · ETA '+formatETA((performance.now()-aStart)/1000*(total-n)/Math.max(n,1)));});
+ }
+ const memoryBatches=[];
+ if(durable){
+  activeRecovery={job,state};$('pauseExport').hidden=!!state.ready;$('checkpointState').hidden=false;showRecoveryCheckpoint(state,job);
+  if(recovered){const restored=state.done/job.total*(state.hasAudio?90:98)+(state.audioDone?8:0);showPhase(state.ready?'Menyiapkan unduhan tersimpan':'Memulihkan ekspor',Math.min(99,restored),checkpointText(state,job));}
+ }else{
+  $('checkpointState').hidden=false;$('checkpointState').textContent='Tanpa checkpoint: '+(storageFailure?.message||'penyimpanan tidak tersedia');
+ }
+ let f,encoder,error=null,audio=null,ac=state?.ac||null,hasAudio=state?.hasAudio||false;
+ try{
+  if(recovered&&state.done<total)await restoreRecoveryProject(job);
+  if(state?.done===total&&state.audioKnown) {
+   // Audio may need encoding again, but video frames are never rendered twice.
+   if(hasAudio&&!state.audioDone){
+    const input=job.audioFile||await readRecoveryAudio(job,'input');
+    if(!input)throw recoveryError('File audio tersimpan tidak ditemukan. Checkpoint video masih aman.');
+    audio=await decodeSelectedAudio(input);ac=await getAudioConfig(audio);
+   }
+  }else{
+   turboSnapshotStyles=turbo;snapshotStyleCache.clear();
+   showPhase(recovered?'Melanjutkan Fast Rendering':'Menyiapkan Fast Rendering',state?state.done/total*90:0,'Memuat HTML dan encoder…');
+   f=document.createElement('iframe');f.setAttribute('sandbox','allow-scripts allow-same-origin');f.setAttribute('aria-hidden','true');
+   f.style.cssText='position:fixed;left:-'+(c.w+100)+'px;top:0;width:'+c.w+'px;height:'+c.h+'px;transform:none;border:0;pointer-events:none';
+   const loaded=new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Animasi gagal dimuat.')),20000);f.onload=()=>{clearTimeout(timer);resolve();};});
+   if(job.source.html!==undefined)f.srcdoc=job.source.html;else f.src=job.source.captureUrl||job.source.url;document.body.appendChild(f);await loaded;
+   const d=f.contentDocument;if(!d?.body)throw Error('Halaman render tidak dapat diakses.');
+   await f.contentWindow.ready;await d.fonts.ready;watchProgress(d,true);
+   if(state?.audioKnown){
+    hasAudio=state.hasAudio;
+    if(hasAudio&&!state.audioDone){
+     const input=job.audioFile||await readRecoveryAudio(job,'input');
+     if(!input)throw recoveryError('File audio tersimpan tidak ditemukan. Checkpoint video masih aman.');
+     audio=await decodeSelectedAudio(input);ac=await getAudioConfig(audio);
+    }
+   }else{
+    let embeddedBlob=null;
+    audio=await resolveExportAudio(d,blob=>{embeddedBlob=blob;});hasAudio=!!audio;ac=await getAudioConfig(audio);
+    if(durable){state=await saveRecoveryAudioPlan(job,hasAudio,ac,embeddedBlob);showRecoveryCheckpoint(state,job);}
+   }
+   if(abort)throw Error('Ekspor dibatalkan.');
+   if(pauseRequested&&durable)throw pausedExport();
+   showPhase('Menyiapkan aset media',state?state.done/total*(hasAudio?90:98):0,'Memuat gambar, video, audio, dan HTML tertanam…');
+   await prepareRenderDocument(d);await initRenderVideo(d,true);
+   for(const e of collectEmbeddedMedia(d))e.muted=true;
+   const useNative=typeof f.contentWindow.seek!=='function';
+   if(useNative){
+    if(!hasPreciseNativeRange(d,c.fps))throw fastUnavailable('Slider sumber tidak dapat mengatur waktu per frame.');
+    nativeAction(d,false);d.getAnimations().forEach(a=>{try{a.pause()}catch{}});
+   }
+   const canvas=document.createElement('canvas');canvas.width=c.w;canvas.height=c.h;
+   const g=canvas.getContext('2d',{alpha:false});if(!g)throw Error('Canvas tidak tersedia.');
+   const origin=state?.done||0;
+   let first=origin,batch=[],description=null,forceKey=true,lastCommit=performance.now();
+   encoder=new VideoEncoder({output:(chunk,meta)=>{
+    if(meta?.decoderConfig?.description)description=copyDescription(meta.decoderConfig.description);
+    const pts=Math.round(chunk.timestamp*scale/1e6);
+    batch.push({data:copyChunk(chunk),key:chunk.type==='key',pts,description});
+   },error:e=>error=e});
+   try{encoder.configure(job.vc);}catch(e){throw fastUnavailable('Encoder H.264 gagal dikonfigurasi: '+e.message);}
+   const start=performance.now(),videoWeight=hasAudio?90:98;let nextUI=start;
+   const check=()=>{if(abort)throw Error('Ekspor dibatalkan.');if(error)throw error;};
+   const flushBatch=async end=>{
+    await encoder.flush();check();
+    if(batch.length!==end-first||!batch[0]?.key||batch.some(s=>!s.description?.length))throw Error('Encoder tidak menghasilkan seluruh frame batch H.264.');
+    if(durable){state=await commitVideoBatch(job,first,batch);showRecoveryCheckpoint(state,job);}
+    else memoryBatches.push({id:job.id,first,samples:batch});
+    batch=[];first=end;forceKey=true;lastCommit=performance.now();
+    if(pauseRequested&&durable)throw pausedExport();
+   };
+   const capture=async n=>snapshotFrameXML(f,c,Math.min(clip.end,clip.start+n/c.fps*c.speed),useNative,true);
+   const consume=async(n,xml,image)=>{
+    check();drawSnapshot(g,c,xml,image);
+    if(n===origin)try{g.getImageData(0,0,1,1);}catch{throw directError('Kanvas tidak dapat diekspor karena keamanan aset.');}
+    const sec=n/c.fps,ts=Math.round(sec*1e6),duration=Math.max(1,Math.round(Math.min(dur,(n+1)/c.fps)*1e6)-ts);
+    const frame=new VideoFrame(canvas,{timestamp:ts,duration});
+    try{encoder.encode(frame,{keyFrame:forceKey||n%Math.max(1,Math.round(c.fps*2))===0});forceKey=false;}finally{frame.close();}
+    if(encoder.encodeQueueSize>12){if(turbo)await waitEncoderQueue(encoder,12,check);else{await encoder.flush();forceKey=true;}check();}
+    // Checkpoint at most two seconds of output video per batch, or sooner
+    // after ~8 seconds of rendering, and at the end or on manual pause.
+    if(n===total-1||(durable&&(pauseRequested||n+1-first>=Math.max(1,c.fps*2)||performance.now()-lastCommit>=8000)))await flushBatch(n+1);
+    if(n===origin||performance.now()>=nextUI||n===total-1){
+     const elapsed=Math.max(.001,(performance.now()-start)/1000),rate=(n+1-origin)/elapsed;
+     showPhase((turbo?'Fast Rendering · Dipercepat':'Fast Rendering · Kompatibilitas')+' · H.264', (n+1)/total*videoWeight,(n+1).toLocaleString('id-ID')+' / '+total.toLocaleString('id-ID')+' frame · '+rate.toFixed(1)+' frame/detik · ETA video '+formatETA((total-n-1)/rate));
+     nextUI=performance.now()+150;await yieldUI();
+    }
+   };
+   // Absolute source times and output timestamps are preserved across a restart.
+   await renderAllFrames(total-origin,turbo?3:1,n=>capture(origin+n),decodeSnapshotImage,(n,xml,image)=>consume(origin+n,xml,image),check);
+   check();if(first!==total)throw Error('Frame terakhir belum tersimpan.');
+   encoder.close();encoder=null;f.remove();f=null;
+  }
+  if(abort)throw Error('Ekspor dibatalkan.');
+  if(pauseRequested&&durable)throw pausedExport();
+  const tracks=[durable?await readRecoveryVideo(job):videoTrackFromBatches(job,memoryBatches)];
+  if(hasAudio){
+   let a;
+   if(durable&&state.audioDone){a=await readRecoveryAudio(job,'track');if(!a?.samples?.length)throw recoveryError('Track audio tersimpan tidak lengkap.');}
+   else{
+    if(!audio)throw Error('Audio ekspor tidak tersedia.');
+    const aStart=performance.now();
+    a=await encodeOfflineAudio(audio,ac,dur,(n,total)=>{showPhase('Encoding audio AAC',90+8*n/total,'Audio '+Math.round(n/total*100)+'% · ETA '+formatETA((performance.now()-aStart)/1000*(total-n)/Math.max(n,1)));},clip,c.d);
+    if(durable){state=await saveRecoveryAudioTrack(job,a);showRecoveryCheckpoint(state,job);}
+   }
    tracks.push(a);
   }
   if(abort)throw Error('Ekspor dibatalkan.');
+  if(pauseRequested&&durable)throw pausedExport();
   showPhase('Menggabungkan MP4',99,'Menyusun video dan audio menjadi satu file…');await yieldUI();
-  return packMP4(tracks,dur);
+  const blob=packMP4(tracks,dur);
+  if(durable){state=await markRecoveryReady(job);showRecoveryCheckpoint(state,job);}
+  return blob;
  }finally{turboSnapshotStyles=false;snapshotStyleCache.clear();if(encoder&&encoder.state!=='closed')encoder.close();f?.remove();}
 }
 async function recordAuto(){
@@ -835,7 +1539,7 @@ async function recordAuto(){
 $('a').onclick=()=>run(recordAuto);
 
 
-$('b').onclick=()=>run(()=>recordFast(false));$('realtime').onclick=()=>{if(confirm('Mode real-time mengikuti kecepatan pemutaran. Frame dapat terlewat jika komputer lambat. Lanjutkan?'))run(()=>recordDirect());};support();
+$('b').onclick=()=>run(()=>recordFast(false));$('realtime').onclick=()=>{if(confirm('Mode real-time mengikuti kecepatan pemutaran dan tidak mendukung pemulihan checkpoint. Frame dapat terlewat jika komputer lambat. Lanjutkan?'))run(()=>recordDirect());};support();
 let edits={},added=[],scenes=[{start:0,d:10}],sceneIndex=0,selected=null,history=[],future=[],outline=null;
 const frame=$('frame'); const doc=()=>frame.contentDocument;
 function snapshot(){return JSON.stringify({edits,added,scenes});}
@@ -940,7 +1644,7 @@ function mark(){outline?.remove();if(!selected)return;const e=locate(doc(),selec
 function refresh(){apply(frame,+$('playhead').value);mark();drawScenes();persist();}
 function change(v){if(!selected||isProgressControl(locate(doc(),selected)))return;checkpoint();const e=edits[selected]??={};if(v.style){e.style={...e.style,...v.style};delete v.style;}Object.assign(e,v);refresh();}
 function bindFrame(){const d=doc();if(!d?.body)return;watchProgress(d);lockProgressInteractions(d);d.addEventListener('keydown',spaceTransport,true);d.addEventListener('keydown',shortcuts);d.addEventListener('pointerdown',ev=>{if(busy||playing||ev.target===d.body||ev.target===d.documentElement||isProgressControl(ev.target))return;ev.preventDefault();selected=key(ev.target);mark();const sx=ev.clientX,sy=ev.clientY;const old={...edits[selected]};checkpoint();const move=e=>{const v=edits[selected]??={};if(ev.altKey)v.scale=Math.max(.1,(old.scale||1)+(e.clientX-sx)/200);else if(ev.shiftKey)v.rotation=(old.rotation||0)+e.clientX-sx;else{v.x=(old.x||0)+e.clientX-sx;v.y=(old.y||0)+e.clientY-sy;}apply(frame,+$('playhead').value);mark();};d.addEventListener('pointermove',move);d.addEventListener('pointerup',()=>{d.removeEventListener('pointermove',move);persist();},{once:true});});d.addEventListener('dblclick',e=>{if(!selected||isProgressControl(e.target))return;const el=locate(d,selected);if(el?.children.length)return status('Pilih elemen teks paling dalam.');const t=prompt('Edit teks',el?.textContent);if(t!==null)change({text:t});});}
-const originalLoad=load;load=async function(...args){await originalLoad(...args);watchProgress(doc());const nativeD=nativeDuration(doc());if(!(Number.isFinite(frame.contentWindow.DURATION)&&frame.contentWindow.DURATION>0)&&nativeD>0)$('duration').value=nativeD;edits={};added=[];history=[];future=[];scenes=[{start:0,d:config().d}];selected=null;sceneIndex=0;$('playhead').value=0;bindFrame();pause();refresh();};
+const originalLoad=load;load=async function(...args){await originalLoad(...args);watchProgress(doc());const nativeD=nativeDuration(doc());if(!(Number.isFinite(frame.contentWindow.DURATION)&&frame.contentWindow.DURATION>0)&&nativeD>0)$('duration').value=nativeD;edits={};added=[];history=[];future=[];scenes=[{start:0,d:config().d}];selected=null;sceneIndex=0;$('playhead').value=0;$('partialExport').checked=false;$('exportStart').value='';$('exportEnd').value='';bindFrame();pause();refresh();};
 for(const [id,prop] of [['font','fontFamily'],['size','fontSize'],['color','color'],['align','textAlign'],['opacity','opacity']])$(id).onchange=()=>change({style:{[prop]:$(id).value+(id==='size'?'px':'')}});
 $('bold').onclick=()=>change({style:{fontWeight:edits[selected]?.style?.fontWeight==='bold'?'normal':'bold'}});$('front').onclick=()=>change({style:{zIndex:'999',position:'relative'}});$('delete').onclick=()=>change({deleted:true});for(const id of ['effect','exit','appear'])$(id).onchange=()=>change({[id]:id==='appear'?+$(id).value:$(id).value});
 function add(tag,text,src){checkpoint();const id=Date.now().toString(36);added.push({id,tag,text,src,style:{position:'absolute',left:'40%',top:'40%',fontSize:'64px',color:'white',zIndex:'1000',...(tag==='img'?{width:'300px'}:{})}});selected='@'+id;refresh();}
@@ -958,5 +1662,25 @@ $('sceneDuration').onchange=()=>{checkpoint();scenes[sceneIndex].d=Math.max(.1,+
     if(wasPlaying)playPreview();
   }catch(e){if(current===audioRevision){$('audioLane').textContent='Audio gagal dibaca';status('Audio gagal dibaca oleh browser. Pilih file audio lain.');}}
 });
-$('exportProject').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({source:source?.html,speed:$('speed').value,...JSON.parse(snapshot())})],{type:'application/json'}));a.download='video-project.json';a.click();};$('importProject').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const v=JSON.parse(await i.files[0].text());await openProject(v);}catch(e){status(e.message);}};i.click();};async function openProject(v){if(typeof v.source!=='string')throw Error('Proyek tidak berisi HTML mandiri.');source={html:v.source};if(SUPPORTED_SPEEDS.includes(Number(v.speed)))$('speed').value=String(v.speed);await new Promise(r=>{frame.onload=r;frame.srcdoc=v.source;});det=typeof frame.contentWindow.seek==='function';bindFrame();restore(JSON.stringify(v));resize();support();}try{const saved=localStorage.getItem('video-editor-project');if(saved&&JSON.parse(saved).source)openProject(JSON.parse(saved)).catch(e=>status(e.message));}catch{};
+$('exportProject').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({source:source?.html,speed:$('speed').value,...JSON.parse(snapshot())})],{type:'application/json'}));a.download='video-project.json';a.click();};$('importProject').onclick=()=>{const i=document.createElement('input');i.type='file';i.accept='.json';i.onchange=async()=>{try{const v=JSON.parse(await i.files[0].text());await openProject(v);}catch(e){status(e.message);}};i.click();};async function openProject(v){if(typeof v.source!=='string')throw Error('Proyek tidak berisi HTML mandiri.');source={html:v.source};if(SUPPORTED_SPEEDS.includes(Number(v.speed)))$('speed').value=String(v.speed);await new Promise(r=>{frame.onload=r;frame.srcdoc=v.source;});det=typeof frame.contentWindow.seek==='function';bindFrame();restore(JSON.stringify(v));resize();support();}let startupReady=Promise.resolve();
+try{const saved=localStorage.getItem('video-editor-project');if(saved&&JSON.parse(saved).source)startupReady=openProject(JSON.parse(saved)).catch(e=>status(e.message));}catch{};
+$('resumeExport').onclick=async()=>{
+ if(busy)return;
+ $('resumeExport').disabled=true;$('discardExport').disabled=true;
+ try{
+  await startupReady;const saved=await readRecovery();
+  if(!saved)throw recoveryError('Tidak ada ekspor tersimpan.');
+  await run(()=>recordFast(saved.job.turbo,saved),saved.job.filename);
+ }catch(e){status(e.message||String(e));await refreshRecoveryPanel();}
+};
+$('discardExport').onclick=async()=>{
+ if(busy)return;
+ $('resumeExport').disabled=true;$('discardExport').disabled=true;
+ try{
+  const saved=await readRecovery();
+  if(saved&&confirm('Hapus semua frame dan audio ekspor tersimpan ini? Progres tidak dapat dikembalikan.'))await deleteRecovery(saved.job.id);
+ }catch(e){status(e.message||String(e));}
+ finally{await refreshRecoveryPanel();}
+};
+startupReady.finally(refreshRecoveryPanel);
 </script></html>
